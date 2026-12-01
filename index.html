@@ -698,18 +698,19 @@ const FEAR=Q.findIndex(q=>q[3]);
 const LIFE=['寫下三件妳最近真正在乎的事，問自己：這是我要的嗎？','睡前寫下今天做得不錯的一件小事，對自己說聲謝謝。','情緒上來時，先慢慢呼吸三次，再決定要不要回應。','今天做一個小決定，不先問別人的意見。','對方沒馬上回訊息時，寫下一個「中性的可能原因」。','對一件不想做的小事，溫和地說一次「不」。','用「我希望……」開頭，說出一個小小的需要。','回想最近一句讓妳心動的話，對照他實際做了什麼。','挑一件工作或學業上的小事，專心做 25 分鐘。','主動傳訊息，約一位朋友吃飯或聊天。','跟一位讓妳安心的人，分享一件最近的事。','今晚提早 30 分鐘放下手機，準備睡覺。'];
 const STG=[['L1','重新定位期','先把自己照顧好，一次只練一件小事就很好。'],['L2','覺察建立期','妳已經開始看見自己的模式，這就是改變的起點。'],['L3','能力重建期','能力正在一點一點長回來，持續練習會越來越自然。'],['L4','穩定整合期','大多數時候妳都穩得住自己，偶爾失手也沒關係。'],['L5','自主維持期','妳的軸心很穩，記得繼續好好照顧自己。']];
 const SDIM=[[6,4],[6,2],[5,3],[3,12],[7,3],[7,3],[4,7],[2,8],[5,1]]; // 情境對應維度
+// [子維度, 題目（皆為正向）, 舊版為反向題（舊資料換算用）, 建議練習, 0 分描述, 10 分描述]
 const TRI=[
-['現實辨識','我能看清這段關係實際的樣子，而不只是我希望它變成的樣子。',0,'把「這段關係現在實際的樣子」和「我希望的樣子」分成兩欄寫下來，分開看。'],
-['不確定性耐受','關係狀態不明確時，我仍能照常過生活，不會整天被它占據。',0,'替自己安排固定的生活節奏（運動、朋友、興趣），不讓等待占滿一整天。'],
-['情緒競爭','我常拿自己和關係裡的另一個人比較，覺得要贏過對方才有價值。',1,'把注意力從「比較」移回來，問自己：我在這段關係裡過得好不好？'],
-['承諾辨識','我分得清楚對方「說要給的承諾」和「實際做到的行動」。',0,'把對方說過的承諾列出來，旁邊標註實際做到了哪些。'],
-['關係主體性','在這段關係裡，我的需要和感受也有被放在桌面上。',0,'試著說出一個自己的需要，觀察它有沒有被回應。'],
-['界線責任','我能分辨哪些選擇是我的責任，哪些是其他人要為自己負責的。',0,'分清楚哪些決定是妳能做的，哪些是別人要為自己負責的。'],
-['投入成本','我會因為「已經付出這麼多」，而覺得不能停下來。',1,'問自己：「如果今天才第一次走進這段關係，我還會這樣選嗎？」'],
-['選擇彈性','我知道自己有不只一個選擇，包括維持、調整或離開。',0,'寫下維持、調整、離開三種選項各自的樣子，不急著選。']];
+['現實辨識','我能看清這段關係實際的樣子，而不只是我希望它變成的樣子。',0,'把「這段關係現在實際的樣子」和「我希望的樣子」分成兩欄寫下來，分開看。','多半只看到希望的樣子','看得很清楚'],
+['不確定性耐受','關係狀態不明確時，我仍能照常過生活，不會整天被它占據。',0,'替自己安排固定的生活節奏（運動、朋友、興趣），不讓等待占滿一整天。','整天被它占據','能照常過生活'],
+['情緒競爭','我不需要和關係裡的另一個人比較，也能肯定自己的價值。',1,'把注意力從「比較」移回來，問自己：我在這段關係裡過得好不好？','常比較、想贏過對方','不必比較也肯定自己'],
+['承諾辨識','我分得清楚對方「說要給的承諾」和「實際做到的行動」。',0,'把對方說過的承諾列出來，旁邊標註實際做到了哪些。','常把說的當成做的','分得很清楚'],
+['關係主體性','在這段關係裡，我的需要和感受也有被放在桌面上。',0,'試著說出一個自己的需要，觀察它有沒有被回應。','我的需要常被忽略','有好好被放在桌面上'],
+['界線責任','我能分辨哪些選擇是我的責任，哪些是其他人要為自己負責的。',0,'分清楚哪些決定是妳能做的，哪些是別人要為自己負責的。','常把別人的責任攬上身','分得很清楚'],
+['投入成本','我不會因為「已經付出這麼多」，就覺得自己不能停下來。',1,'問自己：「如果今天才第一次走進這段關係，我還會這樣選嗎？」','覺得付出太多、停不下來','能依現在的感受決定'],
+['選擇彈性','我知道自己有不只一個選擇，包括維持、調整或離開。',0,'寫下維持、調整、離開三種選項各自的樣子，不急著選。','覺得自己別無選擇','清楚知道有選擇']];
 const BAL=['感情','工作／學業','朋友','家庭','興趣／成長','健康／自我照顧'];
 const BALC=['#ff7a9c','#ffb547','#3fbf8f','#a48bff','#5fb3f0','#f08a5d'];
-const KEYS=['chk','best','plays','asr','asd','asd2','tri','trd','bal','balh','prof','daily','steps','pathx','tipN'];
+const KEYS=['chk','best','plays','asr','asd','asd2','tri','trd','trd2','bal','balh','prof','daily','steps','pathx','tipN'];
 const del=k=>{try{localStorage.removeItem(k)}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const md=d=>{const p=String(d).split('-');return p.length===3?(+p[1])+'/'+(+p[2]):esc(d)};
@@ -729,7 +730,10 @@ const s10=v=>v===null||v===undefined?'—':(Math.round(v)/10).toFixed(1);
 const dlt=(a,b,lab)=>{if(a==null||b==null)return '';const d=(Math.round(b)-Math.round(a))/10;return `<em class="dl2 ${d>0?'okc':d<0?'noc':''}">${lab?lab+' ':''}${d>0?'+':d<0?'−':'±'}${Math.abs(d).toFixed(1)}${d>0?' ▲':d<0?' ▼':''}</em>`};
 const mig=a=>Array.isArray(a)?a.map((x,i)=>typeof x==='number'&&Q[i]?(Q[i][2]?4-x:x)*2.5:x):a;
 function migrate(){const rs=store.get('asr',[]);if(Array.isArray(rs)&&rs.some(r=>r&&r.v!==2))store.set('asr',rs.map(r=>r&&r.v!==2&&Array.isArray(r.a)?{d:r.d,v:2,a:mig(r.a)}:r));
-  const d=store.get('asd',null);if(Array.isArray(d)){if(!store.get('asd2',null))store.set('asd2',mig(d));del('asd')}}
+  const d=store.get('asd',null);if(Array.isArray(d)){if(!store.get('asd2',null))store.set('asd2',mig(d));del('asd')}
+  const tm=a=>Array.isArray(a)?a.map((x,i)=>typeof x==='number'&&TRI[i]?(TRI[i][2]?4-x:x)*2.5:x):a;
+  const ts=store.get('tri',[]);if(Array.isArray(ts)&&ts.some(r=>r&&r.v!==2))store.set('tri',ts.map(r=>r&&r.v!==2&&Array.isArray(r.a)?{d:r.d,v:2,a:tm(r.a)}:r));
+  const td=store.get('trd',null);if(Array.isArray(td)){if(!store.get('trd2',null))store.set('trd2',tm(td));del('trd')}}
 const recs=()=>store.get('asr',[]).filter(r=>r&&Array.isArray(r.a)).map(r=>({d:r.d,a:r.a,...calc(r.a)}));
 
 /* 共用作答器 */
@@ -897,24 +901,25 @@ function dataUI(){
 }
 
 /* 三角關係模組 */
-function triResult(t){
-  const sc=TRI.map((q,k)=>{const a=t.a[k];return typeof a==='number'?Math.round((q[2]?4-a:a)/4*100):null});
-  const ok=sc.filter(x=>x!==null),avg=ok.length?Math.round(ok.reduce((a,b)=>a+b,0)/ok.length):null;
+function triResult(t,pv){
+  const scOf=x=>TRI.map((q,k)=>{const a=x&&Array.isArray(x.a)?x.a[k]:null;return typeof a==='number'?Math.round(a*10):null});
+  const sc=scOf(t),ps=pv?scOf(pv):null,avgOf=s=>{const o=s.filter(x=>x!==null);return o.length?o.reduce((a,b)=>a+b,0)/o.length:null};
+  const avg=avgOf(sc),pavg=ps?avgOf(ps):null;
   const low=sc.map((v,k)=>[v,k]).filter(x=>x[0]!==null).sort((a,b)=>a[0]-b[0]).slice(0,2);
-  return `<div class="stage rise"><small>三角關係模組・${md(t.d)}・獨立結果，不計入關係自在指數</small><div class="tnum">${avg??'—'}</div><b>整體參考分數</b><p>分數越高，代表在這個結構裡越能看清現況、照顧自己。</p></div>
-  <div class="panel rise" style="--i:1">${TRI.map((q,k)=>`<div class="drow"><div class="dl"><span>${q[0]}</span><b>${sc[k]??'不適用'}</b></div><div class="bar sm"><i style="width:${sc[k]??0}%"></i></div></div>`).join('')}</div>
+  return `<div class="stage rise"><small>三角關係模組・${md(t.d)}・獨立結果，不計入關係自在指數</small><div class="tnum">${s10(avg)}<span class="of">／10</span></div>${pv?`<small>較上次（${md(pv.d)}）${dlt(pavg,avg)}</small>`:''}<b>整體參考分數</b><p>分數越高，代表在這個結構裡越能看清現況、照顧自己。</p></div>
+  <div class="panel rise" style="--i:1">${TRI.map((q,k)=>`<div class="drow"><div class="dl"><span>${q[0]}</span><b>${sc[k]===null?'不適用':s10(sc[k])+'／10'}${ps?dlt(ps[k],sc[k]):''}</b></div><div class="bar sm"><i style="width:${sc[k]??0}%"></i></div></div>`).join('')}</div>
   ${low.length?`<div class="sec"><h2>建議練習</h2>${low.map((x,i)=>`<div class="pcard rise" style="--i:${i+2}"><h3>${TRI[x[1]][0]}</h3><p>${TRI[x[1]][3]}</p></div>`).join('')}</div>`:''}
   <div class="sec">${HOT}${H113.replace('如果這份害怕來自對方的控制、威脅或暴力','如果關係中出現控制、威脅或暴力')}</div>`;
 }
 function renderTri(){
-  const box=$('#triBox'),hs=store.get('tri',[]),last=hs[hs.length-1],d=store.get('trd',null),n=Array.isArray(d)?d.filter(a=>a!==null).length:0;
+  const box=$('#triBox'),hs=store.get('tri',[]),last=hs[hs.length-1],prev=hs.length>1?hs[hs.length-2]:null,d=store.get('trd2',null),n=Array.isArray(d)?d.filter(a=>a!==null).length:0;
   box.innerHTML=`<h2>三角關係精簡模組</h2>${DISC}
   <div class="panel rise"><p style="margin-top:0">這個選填模組適用於：目前的關係參與結構中<b>可能有第三個人</b>，例如關係是否專一還不明確、對方同時有其他關係，或妳正處在兩段關係之間。</p>
-  <p class="sub" style="margin-bottom:0">共 8 題，約 2 分鐘。沒有對錯，也不評價任何人；結果獨立顯示，<b>不計入關係自在指數</b>。若不適用，可以直接略過。</p></div>
+  <p class="sub" style="margin-bottom:0">共 8 題，約 2 分鐘。每題用 0～10 分回答這句話有多像最近兩週的妳，分數越高代表越能照顧自己，不用考慮題目方向。沒有對錯，也不評價任何人；結果獨立顯示，<b>不計入關係自在指數</b>。若不適用，可以直接略過。</p></div>
   <div class="nav">${n?`<button class="btn" id="tGo">繼續作答（已答 ${n} 題）</button><button class="btn ghost" id="tNew">重新開始</button>`:`<button class="btn" id="tNew">${last?'重新作答':'開始作答'}</button>`}</div>
-  ${last&&Array.isArray(last.a)?`<div class="sec"><h2>最近一次結果</h2>${triResult(last)}</div>`:''}`;
-  const start=restart=>quiz({box,key:'trd',title:'三角關係模組',ask:'過去 14 天，這種情況出現的頻率：',restart,items:TRI.map(q=>({t:q[1],tag:q[0]})),
-    quit:()=>renderTri(),done:ans=>{const h=store.get('tri',[]);h.push({d:today(),a:ans});store.set('tri',h);renderTri();window.scrollTo(0,0)}});
+  ${last&&Array.isArray(last.a)?`<div class="sec"><h2>最近一次結果</h2>${triResult(last,prev)}</div>`:''}`;
+  const start=restart=>quiz({box,key:'trd2',title:'三角關係模組',ask:'以最近兩週的妳來看，這句話有多像妳？',scale:1,restart,items:TRI.map(q=>({t:q[1],lo:q[4],hi:q[5],tag:q[0]})),
+    quit:()=>renderTri(),done:ans=>{const h=store.get('tri',[]);h.push({d:today(),v:2,a:ans});store.set('tri',h);renderTri();window.scrollTo(0,0)}});
   const g=$('#tGo');if(g)g.onclick=()=>start(false);$('#tNew').onclick=()=>start(true);
 }
 
