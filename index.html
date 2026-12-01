@@ -327,6 +327,23 @@ footer .help{font-size:13px;margin:12px 0 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:18px;font-size:14px;z-index:40;transition:opacity .3s,transform .3s;pointer-events:none;width:max-content;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ===== 0–10 分量表 ===== */
+.scw{background:var(--card);border-radius:20px;padding:14px 12px 10px;box-shadow:0 4px 14px rgb(230 79 120/.08)}
+.anc{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--mute);line-height:1.4;margin:0 2px 8px}
+.anc span{max-width:48%}.anc span:last-child{text-align:right}.anc b{display:block;font-size:13px;color:var(--berry)}
+.anc.mid{justify-content:center;margin:8px 0 0}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.sv{border:0;border-radius:10px;min-height:48px;padding:0;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);background:color-mix(in srgb,var(--berry) calc(var(--t)*30% + 6%),var(--card));transition:transform .15s,background .2s}
+.sv:hover{transform:translateY(-2px)}
+.sv.sel{background:var(--berry);color:#fff;box-shadow:0 4px 12px rgb(230 79 120/.4);animation:yay .4s cubic-bezier(.2,.9,.3,1.6)}
+.picked{text-align:center;margin:12px 0 4px;font-size:14px;color:var(--mute);min-height:1.6em}.picked b{font-size:20px;color:var(--berry)}
+.skip{display:block;margin:0 auto;background:none;border:1px dashed var(--line);border-radius:99px;min-height:40px;padding:0 16px;font-size:13px;color:var(--mute)}
+.skip.sel{border-color:var(--berry);color:var(--berry);background:var(--peach)}
+.of{font-size:.5em;font-weight:500;color:var(--mute);margin-left:2px}
+.dl2{font-style:normal;font-weight:700;font-size:13px;margin-left:6px;white-space:nowrap}
+.dline{margin:4px 0 0;font-size:14px}.dline .dl2{margin-left:2px}
+.cv{text-align:right;font-variant-numeric:tabular-nums}.cv small{display:block;font-size:12px}
+@media(min-width:480px){.sv{min-height:52px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}.float{display:none}}
 </style>
 </head>
@@ -639,44 +656,44 @@ const DIM=[
 ['家庭與支持','家庭支持',2,'遇到困難時知道能找誰，也願意開口求助。'],
 ['生活品質／自我照顧','自我照顧',2,'睡眠、飲食、休息與興趣，有被好好照顧。']];
 const LIK=['從未','很少','有時','經常','幾乎總是'];
-// [維度, 題目, 反向題, 安全觸發]
+// [維度, 題目（皆為正向，分數越高越健康）, 舊版為反向題（舊資料換算用）, 安全觸發, 0 分描述, 10 分描述]
 const Q=[
-[1,'我說得出自己真正在乎的價值是什麼。'],
-[1,'做選擇時，我清楚這是「我想要的」，而不只是別人期待的。'],
-[1,'和不同的人相處時，我會變得連自己都不太認得自己。',1],
-[2,'就算沒有人肯定我，我也覺得自己值得被好好對待。'],
-[2,'犯錯或被拒絕之後，我能對自己說些溫和的話。'],
-[2,'我覺得要做得夠多、夠好，別人才會願意留在我身邊。',1],
-[3,'情緒很強烈時，我有方法讓自己慢慢平靜下來。'],
-[3,'我能說出自己當下的感受，例如失落、生氣或不安。'],
-[3,'一有情緒，我就會立刻傳訊息、打電話，或做出事後後悔的事。',1],
-[4,'即使在乎的人不同意，我仍能照自己的判斷做決定。'],
-[4,'我能在和一個人親近的同時，保有自己的時間與步調。'],
-[4,'我的心情不太會因為對方的一句話，就整天跟著起伏。'],
-[5,'對方暫時沒回訊息時，我能先往中性的方向去想。'],
-[5,'我相信在乎我的人，不會因為一點小事就離開我。'],
-[5,'我需要對方一再保證，才能感到安心。',1],
-[6,'不想做的事，我能直接說「不」。'],
-[6,'拒絕之後，即使對方不高興，我也能不改口。'],
-[6,'我分得清楚哪些是我的責任，哪些是對方要自己面對的。'],
-[7,'在親近的關係裡，我能把需要說清楚，而不是等對方猜。'],
-[7,'有摩擦時，我們能就事論事地談，談完關係沒有變差。'],
-[7,'在關係裡，我會因為擔心對方的反應，而不敢說出真實的想法。',1,1],
-[8,'我會看對方實際做了什麼，而不只聽他說了什麼。'],
-[8,'發現讓我不舒服的訊號時，我會認真看待，而不是假裝沒事。'],
-[8,'重要的關係決定，我會給自己時間想清楚再做。'],
-[9,'在工作或學業上，我有投入或有成就感的時刻。'],
-[9,'我能照自己的節奏，完成該做的事。'],
-[9,'感情的狀況常讓我沒辦法專心在工作或學業上。',1],
-[10,'我有可以輕鬆聊天、一起出去玩的朋友。'],
-[10,'這兩週，我有主動和朋友聯絡或見面。'],
-[10,'談戀愛時，我會不知不覺減少和朋友的往來。',1],
-[11,'遇到困難時，我知道可以找誰幫忙。'],
-[11,'我和家人（或像家人一樣的人）之間，有讓我安心的連結。'],
-[11,'需要的時候，我願意開口請別人支持我。'],
-[12,'我的睡眠和飲食大致規律。'],
-[12,'這兩週，我有做一些純粹讓自己開心的事。'],
-[12,'我會留一點時間給自己的興趣或成長。']];
+[1,'我說得出自己真正在乎的價值是什麼。',0,0,'完全說不出來','很清楚說得出來'],
+[1,'做選擇時，我清楚這是「我想要的」，而不只是別人期待的。',0,0,'多半照別人的期待','清楚是我想要的'],
+[1,'和不同的人相處時，我都還認得出自己、做自己。',1,0,'常變得不像自己','在誰面前都是我'],
+[2,'就算沒有人肯定我，我也覺得自己值得被好好對待。',0,0,'覺得自己不值得','相信自己值得'],
+[2,'犯錯或被拒絕之後，我能對自己說些溫和的話。',0,0,'只會責怪自己','能溫柔對待自己'],
+[2,'我相信就算沒做得很多、很好，別人也會願意留在我身邊。',1,0,'要做很多才會被留下','做自己就值得被留下'],
+[3,'情緒很強烈時，我有方法讓自己慢慢平靜下來。',0,0,'很難平靜下來','有方法讓自己平靜'],
+[3,'我能說出自己當下的感受，例如失落、生氣或不安。',0,0,'說不出感受','能清楚說出感受'],
+[3,'有情緒時，我能先緩一緩，不會立刻傳訊息、打電話，或做出事後後悔的事。',1,0,'常立刻衝動反應','能先緩一緩'],
+[4,'即使在乎的人不同意，我仍能照自己的判斷做決定。',0,0,'總是依對方決定','能照自己的判斷'],
+[4,'我能在和一個人親近的同時，保有自己的時間與步調。',0,0,'全跟著對方走','保有自己的步調'],
+[4,'我的心情不太會因為對方的一句話，就整天跟著起伏。',0,0,'一句話就整天起伏','心情穩穩的'],
+[5,'對方暫時沒回訊息時，我能先往中性的方向去想。',0,0,'立刻往壞處想','能先往中性想'],
+[5,'我相信在乎我的人，不會因為一點小事就離開我。',0,0,'擔心隨時被離開','相信不會輕易離開'],
+[5,'不需要對方一再保證，我也能感到安心。',1,0,'需要一再保證','自己就能安心'],
+[6,'不想做的事，我能直接說「不」。',0,0,'很難說不','能直接說不'],
+[6,'拒絕之後，即使對方不高興，我也能不改口。',0,0,'一被施壓就改口','能守住決定'],
+[6,'我分得清楚哪些是我的責任，哪些是對方要自己面對的。',0,0,'常把責任攬上身','分得很清楚'],
+[7,'在親近的關係裡，我能把需要說清楚，而不是等對方猜。',0,0,'都等對方猜','能清楚說出需要'],
+[7,'有摩擦時，我們能就事論事地談，談完關係沒有變差。',0,0,'一談就吵或冷掉','能就事論事'],
+[7,'在關係裡，我能安心說出真實的想法，不必擔心對方的反應。',1,1,'不敢說出真話','能安心說出想法'],
+[8,'我會看對方實際做了什麼，而不只聽他說了什麼。',0,0,'只聽他說的','看他實際做的'],
+[8,'發現讓我不舒服的訊號時，我會認真看待，而不是假裝沒事。',0,0,'常假裝沒事','會認真看待'],
+[8,'重要的關係決定，我會給自己時間想清楚再做。',0,0,'常衝動決定','會想清楚再做'],
+[9,'在工作或學業上，我有投入或有成就感的時刻。',0,0,'完全沒有','常常有'],
+[9,'我能照自己的節奏，完成該做的事。',0,0,'常拖延失序','能照節奏完成'],
+[9,'感情的狀況不太會影響我在工作或學業上的專注。',1,0,'完全無法專心','幾乎不受影響'],
+[10,'我有可以輕鬆聊天、一起出去玩的朋友。',0,0,'沒有這樣的朋友','有好幾個'],
+[10,'這兩週，我有主動和朋友聯絡或見面。',0,0,'完全沒聯絡','常主動聯絡'],
+[10,'談戀愛時，我仍會維持和朋友的往來。',1,0,'幾乎斷了聯繫','一直維持往來'],
+[11,'遇到困難時，我知道可以找誰幫忙。',0,0,'不知道能找誰','很清楚能找誰'],
+[11,'我和家人（或像家人一樣的人）之間，有讓我安心的連結。',0,0,'沒有安心的連結','非常安心'],
+[11,'需要的時候，我願意開口請別人支持我。',0,0,'很難開口','願意開口'],
+[12,'我的睡眠和飲食大致規律。',0,0,'很不規律','很規律'],
+[12,'這兩週，我有做一些純粹讓自己開心的事。',0,0,'完全沒有','常常有'],
+[12,'我會留一點時間給自己的興趣或成長。',0,0,'完全沒有','有固定留時間']];
 const FEAR=Q.findIndex(q=>q[3]);
 const LIFE=['寫下三件妳最近真正在乎的事，問自己：這是我要的嗎？','睡前寫下今天做得不錯的一件小事，對自己說聲謝謝。','情緒上來時，先慢慢呼吸三次，再決定要不要回應。','今天做一個小決定，不先問別人的意見。','對方沒馬上回訊息時，寫下一個「中性的可能原因」。','對一件不想做的小事，溫和地說一次「不」。','用「我希望……」開頭，說出一個小小的需要。','回想最近一句讓妳心動的話，對照他實際做了什麼。','挑一件工作或學業上的小事，專心做 25 分鐘。','主動傳訊息，約一位朋友吃飯或聊天。','跟一位讓妳安心的人，分享一件最近的事。','今晚提早 30 分鐘放下手機，準備睡覺。'];
 const STG=[['L1','重新定位期','先把自己照顧好，一次只練一件小事就很好。'],['L2','覺察建立期','妳已經開始看見自己的模式，這就是改變的起點。'],['L3','能力重建期','能力正在一點一點長回來，持續練習會越來越自然。'],['L4','穩定整合期','大多數時候妳都穩得住自己，偶爾失手也沒關係。'],['L5','自主維持期','妳的軸心很穩，記得繼續好好照顧自己。']];
@@ -692,7 +709,7 @@ const TRI=[
 ['選擇彈性','我知道自己有不只一個選擇，包括維持、調整或離開。',0,'寫下維持、調整、離開三種選項各自的樣子，不急著選。']];
 const BAL=['感情','工作／學業','朋友','家庭','興趣／成長','健康／自我照顧'];
 const BALC=['#ff7a9c','#ffb547','#3fbf8f','#a48bff','#5fb3f0','#f08a5d'];
-const KEYS=['chk','best','plays','asr','asd','tri','trd','bal','balh','prof','daily','steps','pathx','tipN'];
+const KEYS=['chk','best','plays','asr','asd','asd2','tri','trd','bal','balh','prof','daily','steps','pathx','tipN'];
 const del=k=>{try{localStorage.removeItem(k)}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const md=d=>{const p=String(d).split('-');return p.length===3?(+p[1])+'/'+(+p[2]):esc(d)};
@@ -703,11 +720,16 @@ const HOT='<div class="safe rise"><b>如果最近心裡很辛苦，可以找人�
 const H113='<div class="safe rise"><b>如果這份害怕來自對方的控制、威脅或暴力</b><p>妳不需要獨自承擔：113 保護專線（<a href="tel:113">113</a>，24 小時）。</p></div>';
 
 function calc(ans){
-  const dims=DIM.map((_,k)=>{let g=0,n=0;Q.forEach((q,i)=>{const a=ans[i];if(q[0]===k+1&&typeof a==='number'){n++;g+=q[2]?4-a:a}});return n>=2?Math.round(g/(n*4)*100):null});
+  const dims=DIM.map((_,k)=>{let g=0,n=0;Q.forEach((q,i)=>{const a=ans[i];if(q[0]===k+1&&typeof a==='number'){n++;g+=a}});return n>=2?Math.round(g/n*10):null});
   const dom=DOM.map((_,j)=>{const v=dims.filter((s,k)=>DIM[k][2]===j&&s!==null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
   let ws=0,t=0;dom.forEach((m,j)=>{if(m!==null){ws+=DOM[j].w;t+=DOM[j].w*m}});
   return {dims,dom,T:ws?Math.round(t/ws*10)/10:null,valid:ans.filter(a=>typeof a==='number').length,full:Math.abs(ws-1)<1e-9};
 }
+const s10=v=>v===null||v===undefined?'—':(Math.round(v)/10).toFixed(1);
+const dlt=(a,b,lab)=>{if(a==null||b==null)return '';const d=(Math.round(b)-Math.round(a))/10;return `<em class="dl2 ${d>0?'okc':d<0?'noc':''}">${lab?lab+' ':''}${d>0?'+':d<0?'−':'±'}${Math.abs(d).toFixed(1)}${d>0?' ▲':d<0?' ▼':''}</em>`};
+const mig=a=>Array.isArray(a)?a.map((x,i)=>typeof x==='number'&&Q[i]?(Q[i][2]?4-x:x)*2.5:x):a;
+function migrate(){const rs=store.get('asr',[]);if(Array.isArray(rs)&&rs.some(r=>r&&r.v!==2))store.set('asr',rs.map(r=>r&&r.v!==2&&Array.isArray(r.a)?{d:r.d,v:2,a:mig(r.a)}:r));
+  const d=store.get('asd',null);if(Array.isArray(d)){if(!store.get('asd2',null))store.set('asd2',mig(d));del('asd')}}
 const recs=()=>store.get('asr',[]).filter(r=>r&&Array.isArray(r.a)).map(r=>({d:r.d,a:r.a,...calc(r.a)}));
 
 /* 共用作答器 */
@@ -720,14 +742,19 @@ function quiz(c){
     <div class="pbar"><i id="qpb" style="width:${Math.max(0,i-1)/N*100}%"></i></div>
     <div class="scene qs rise"><small>${esc(it.tag)}</small><br>${esc(it.t)}</div>
     <p class="sub" style="margin:-6px 0 12px">${esc(c.ask)}</p>
-    <div class="opts">${LIK.map((l,k)=>`<button class="opt lk rise${ans[i]===k?' sel':''}" style="--i:${k+1}" data-a="${k}">${l}</button>`).join('')}<button class="opt lk na rise${ans[i]==='na'?' sel':''}" style="--i:6" data-a="na">不適用</button></div>
+    ${c.scale?`<div class="scw rise" style="--i:1"><div class="anc"><span><b>0</b>${esc(it.lo)}</span><span><b>10</b>${esc(it.hi)}</span></div>
+    <div class="scale" role="group" aria-label="0 到 10 分">${Array.from({length:11},(_,n)=>`<button class="sv lk${ans[i]===n?' sel':''}" style="--t:${n/10}" data-a="${n}" aria-label="${n} 分">${n}</button>`).join('')}</div>
+    <div class="anc mid"><span>5＝一半一半</span></div></div>
+    <p class="picked" id="pk">${typeof ans[i]==='number'?`妳選了 <b>${ans[i]}</b> / 10`:ans[i]==='na'?'這題略過了':'&nbsp;'}</p>
+    <button class="skip lk${ans[i]==='na'?' sel':''}" data-a="na">不適用／跳過</button>`:
+    `<div class="opts">${LIK.map((l,k)=>`<button class="opt lk rise${ans[i]===k?' sel':''}" style="--i:${k+1}" data-a="${k}">${l}</button>`).join('')}<button class="opt lk na rise${ans[i]==='na'?' sel':''}" style="--i:6" data-a="na">不適用</button></div>`}
     <div class="nav"><button class="btn ghost" data-q="prev"${i?'':' disabled'}>← 上一題</button>${ans[i]!==null?`<button class="btn" data-q="next">${i===N-1?'完成':'下一題 →'}</button>`:''}</div>
     <button class="linkbtn" data-q="quit">先存起來，稍後再做</button>`;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{const p=$('#qpb');if(p)p.style.width=i/N*100+'%'}));};
   const go=()=>{if(i<N-1){i++;draw();window.scrollTo(0,0)}else{del(c.key);c.done(ans)}};
   c.box.onclick=e=>{const b=e.target.closest('[data-a],[data-q]');if(!b||lock)return;
     if(b.dataset.a!==undefined){const v=b.dataset.a==='na'?'na':+b.dataset.a;ans[i]=v;store.set(c.key,ans);lock=true;
-      c.box.querySelectorAll('.lk').forEach(x=>x.classList.toggle('sel',x===b));setTimeout(go,280);return}
+      c.box.querySelectorAll('.lk').forEach(x=>x.classList.toggle('sel',x===b));const pk=$('#pk');if(pk)pk.innerHTML=v==='na'?'這題略過了':`妳選了 <b>${v}</b> / 10`;setTimeout(go,c.scale?420:280);return}
     const q=b.dataset.q;if(q==='prev'&&i>0){i--;draw()}else if(q==='next')go();else if(q==='quit')c.quit();};
   draw();
 }
@@ -746,7 +773,7 @@ function lineChart(rs){
   const step=Math.ceil(n/6);
   let s=[20,40,60,80].map(v=>`<line class="rg dash" x1="${px-8}" x2="${W-px+8}" y1="${y(v)}" y2="${y(v)}"/><text class="rl" x="2" y="${y(v)+4}">L${v/20+1}</text>`).join('');
   s+=`<polyline class="tl" points="${rs.map((r,i)=>x(i)+','+y(r.T)).join(' ')}"/>`;
-  s+=rs.map((r,i)=>`<circle class="td" cx="${x(i)}" cy="${y(r.T)}" r="4"/>`+((i%step===0||i===n-1)?`<text class="rv" x="${x(i)}" y="${y(r.T)-9}" text-anchor="middle">${r.T??'—'}</text><text class="rl" x="${x(i)}" y="${H-6}" text-anchor="middle">${md(r.d)}</text>`:'')).join('');
+  s+=rs.map((r,i)=>`<circle class="td" cx="${x(i)}" cy="${y(r.T)}" r="4"/>`+((i%step===0||i===n-1)?`<text class="rv" x="${x(i)}" y="${y(r.T)-9}" text-anchor="middle">${s10(r.T)}</text><text class="rl" x="${x(i)}" y="${H-6}" text-anchor="middle">${md(r.d)}</text>`:'')).join('');
   return `<svg class="lchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="關係自在指數變化">${s}</svg>`;
 }
 
@@ -758,15 +785,15 @@ function celebrate(t,sub){
 }
 
 /* 我的狀態 */
-function dimRows(r){
-  return DOM.map((dm,j)=>{const m=r.dom[j];return `<div class="dgrp rise" style="--i:${j}"><div class="dh"><b>${dm.n}</b><span>${m===null?'資料不足':Math.round(m)+' 分'}・占 ${dm.w*100}%</span></div>`+
-  DIM.map((d,k)=>d[2]!==j?'':`<div class="drow" data-go="d${k+1}"><div class="dl"><span>${d[0]} ›</span><b>${r.dims[k]===null?'資料不足':r.dims[k]}</b></div><div class="bar sm"><i style="width:${r.dims[k]??0}%"></i></div><small>${d[3]}</small></div>`).join('')+'</div>'}).join('');
+function dimRows(r,pv){
+  return DOM.map((dm,j)=>{const m=r.dom[j];return `<div class="dgrp rise" style="--i:${j}"><div class="dh"><b>${dm.n}</b><span>${m===null?'資料不足':s10(m)+'／10'}・占 ${dm.w*100}%</span></div>`+
+  DIM.map((d,k)=>d[2]!==j?'':`<div class="drow" data-go="d${k+1}"><div class="dl"><span>${d[0]} ›</span><b>${r.dims[k]===null?'資料不足':s10(r.dims[k])+'／10'}${pv?dlt(pv.dims[k],r.dims[k]):''}</b></div><div class="bar sm"><i style="width:${r.dims[k]??0}%"></i></div><small>${d[3]}</small></div>`).join('')+'</div>'}).join('');
 }
 function renderState(){
   const box=$('#stateBox'),rs=recs();
   if(!rs.length){box.innerHTML=`<h2>我的狀態</h2>${DISC}<div class="panel rise empty2"><h3>還沒有評估紀錄</h3><p class="sub">花 5～7 分鐘完成 36 題快速版，看看自己在 12 個面向的狀態。第一次的結果會成為妳的起始基準。</p><button class="btn" data-go="assess">開始深度評估</button></div>
     <div class="nav"><button class="btn ghost" data-go="balance">生活重心分配</button><button class="btn ghost" data-go="tri">三角關係模組</button></div>`;return}
-  const r=rs[rs.length-1],base=rs[0];
+  const r=rs[rs.length-1],base=rs[0],pv=rs.length>1?rs[rs.length-2]:null;
   if(r.T===null){box.innerHTML=`<h2>我的狀態</h2>${DISC}<div class="panel">這次有效作答太少，無法計算總分。<br><button class="btn" data-go="assess" style="margin-top:12px">重新評估</button></div>`;return}
   const s=stg(r.T),nx=s<4?(s+1)*20:null;
   const ok=r.dims.map((v,k)=>[v,k]).filter(x=>x[0]!==null).sort((a,b)=>b[0]-a[0]);
@@ -774,32 +801,32 @@ function renderState(){
   const prof=store.get('prof',{});const pr=DIM.map((d,k)=>[d[0],prof[k+1]]).filter(x=>x[1]&&x[1].t>0);
   const bal=store.get('bal',null);
   box.innerHTML=`<h2>我的狀態</h2>${DISC}
-  <div class="stage rise"><div class="lv">${STG[s][0]}</div><div class="sinfo"><small>關係自在指數・${md(r.d)} 評估</small><div class="tnum" id="tnum">0</div><b>${STG[s][1]}</b><p>${STG[s][2]}</p></div>
-  <div class="bar nx"><i style="width:${nx?((r.T-s*20)/20*100):100}%"></i></div><small class="nxt">${nx?`距 ${STG[s+1][0]} ${STG[s+1][1]}還差 <b>${(nx-r.T).toFixed(1)}</b> 分`:'已在最高階段，持續維持就很棒'}</small></div>
-  ${r.dims[2]!==null&&r.dims[2]<40?HOT:''}${typeof r.a[FEAR]==='number'&&r.a[FEAR]>=3?H113:''}${statePath(r)}
+  <div class="stage rise"><div class="lv">${STG[s][0]}</div><div class="sinfo"><small>關係自在指數・${md(r.d)} 評估</small><div class="tnum"><span id="tnum">0</span><span class="of">／10</span></div>${pv&&pv.T!==null?`<small>較上次 ${dlt(pv.T,r.T)}</small>`:''}<b>${STG[s][1]}</b><p>${STG[s][2]}</p></div>
+  <div class="bar nx"><i style="width:${nx?((r.T-s*20)/20*100):100}%"></i></div><small class="nxt">${nx?`距 ${STG[s+1][0]} ${STG[s+1][1]}還差 <b>${((nx-r.T)/10).toFixed(1)}</b> 分`:'已在最高階段，持續維持就很棒'}</small></div>
+  ${r.dims[2]!==null&&r.dims[2]<40?HOT:''}${typeof r.a[FEAR]==='number'&&r.a[FEAR]<=3?H113:''}${statePath(r)}
   <div class="panel rise" style="--i:1">${radar([...(rs.length>1?[{v:base.dims,cls:'base'}]:[]),{v:r.dims,cls:'now',dots:1}])}${rs.length>1?'<div class="legend"><span class="lg base"></span>起始基準 <span class="lg now"></span>最新</div>':''}</div>
-  <div class="two2"><div class="panel rise" style="--i:2"><h3>強項</h3>${top.map(x=>`<p class="pt"><span>${DIM[x[1]][0]}</span><b class="okc">${x[0]}</b></p>`).join('')}</div>
-  <div class="panel rise" style="--i:3"><h3>優先練習</h3>${low.map(x=>`<p class="pt"><span>${DIM[x[1]][0]}</span><b class="noc">${x[0]}</b></p>`).join('')}<button class="linkbtn" data-go="path">去練習 →</button></div></div>
+  <div class="two2"><div class="panel rise" style="--i:2"><h3>強項</h3>${top.map(x=>`<p class="pt"><span>${DIM[x[1]][0]}</span><b class="okc">${s10(x[0])}</b></p>`).join('')}</div>
+  <div class="panel rise" style="--i:3"><h3>優先練習</h3>${low.map(x=>`<p class="pt"><span>${DIM[x[1]][0]}</span><b class="noc">${s10(x[0])}</b></p>`).join('')}<button class="linkbtn" data-go="path">去練習 →</button></div></div>
   <div class="panel rise" style="--i:4"><h3>資料完整度</h3><div class="bar sm"><i style="width:${r.valid/36*100}%"></i></div><p class="sub" style="margin:6px 0 0">有效作答 ${r.valid} / 36 題（${Math.round(r.valid/36*100)}%）。${lack.length?`資料不足：${lack.join('、')}。`:'12 個面向都有足夠資料。'}${r.full?'':'部分領域資料不足，總分已用其他領域重新加權。'}</p></div>
-  <div class="sec"><h2>12 個面向</h2><p class="lead">分數 0～100，越高代表這個面向越穩。點任一面向，就能看到它的概念與練習。</p>${dimRows(r)}</div>
+  <div class="sec"><h2>12 個面向</h2><p class="lead">分數 0～10，越高代表這個面向越穩；箭頭是和上次評估相比。點任一面向，就能看到它的概念與練習。</p>${dimRows(r,pv)}</div>
   <div class="sec"><h2>練習熟練度</h2><p class="lead">來自情境練習的累積，不會改變正式分數；正式分數只在重新評估時更新。</p>
   <div class="panel">${pr.length?pr.map(x=>`<div class="drow"><div class="dl"><span>${x[0]}</span><b>${Math.round(x[1].c/x[1].t*100)}%</b></div><div class="bar sm me"><i style="width:${x[1].c/x[1].t*100}%"></i></div><small>練習 ${x[1].t} 次</small></div>`).join(''):'<p class="sub" style="margin:0">還沒有練習紀錄，去做幾題情境練習吧。</p>'}</div></div>
   ${bal?`<div class="sec"><h2>生活重心</h2><div class="panel"><p style="margin:0">有效重心數 <b>${neff(bal).toFixed(1)}</b> / 6　<button class="linkbtn" data-go="balance">調整 →</button></p></div></div>`:''}
   <div class="nav"><button class="btn" data-go="assess">重新評估</button><button class="btn ghost" data-go="report">成長報告</button><button class="btn ghost" data-go="tri">三角關係模組</button></div>`;
-  const tn=$('#tnum'),t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/900);tn.textContent=(r.T*(1-(1-p)**3)).toFixed(1);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st);
+  const tn=$('#tnum'),t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/900);tn.textContent=(r.T/10*(1-(1-p)**3)).toFixed(1);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st);
 }
 
 /* 深度評估 */
 function renderAssess(){
-  const box=$('#assessBox'),d=store.get('asd',null),n=Array.isArray(d)?d.filter(a=>a!==null).length:0,cnt=recs().length;
+  const box=$('#assessBox'),d=store.get('asd2',null),n=Array.isArray(d)?d.filter(a=>a!==null).length:0,cnt=recs().length;
   box.innerHTML=`<h2>深度評估（快速版）</h2>${DISC}
-  <div class="panel rise"><p style="margin-top:0">共 <b>36 題</b>，約 5～7 分鐘。請以<b>過去 14 天</b>的狀況作答，選出最接近的頻率；不符合妳的生活情況就選「不適用」。</p>
+  <div class="panel rise"><p style="margin-top:0">共 <b>36 題</b>，約 5～7 分鐘。每題用 <b>0～10 分</b>回答：以<b>最近兩週</b>的妳來看，這句話有多像妳？0＝完全不像、5＝一半一半、10＝完全是我，每題兩端都有說明。分數越高代表越穩，不用考慮題目方向；不符合妳的情況就按「不適用／跳過」。</p>
   <p class="sub" style="margin-bottom:0">${cnt?`這會是妳的第 ${cnt+1} 次評估，完成後可在成長報告看到前後對比。`:'這是妳的第一次評估，結果會存成「起始基準」。'}</p></div>
   <details class="panel rise" style="--i:1;margin-top:12px"><summary>會評估哪 12 個面向？</summary>${DOM.map((dm,j)=>`<p><b>${dm.n}</b>（${dm.w*100}%）<br>${DIM.filter(x=>x[2]===j).map(x=>`<span class="sub">・${x[0]}：${x[3]}</span>`).join('<br>')}</p>`).join('')}</details>
   <div class="nav">${n?`<button class="btn" id="aGo">繼續作答（已答 ${n} 題）</button><button class="btn ghost" id="aNew">重新開始</button>`:'<button class="btn" id="aNew">開始作答</button>'}</div>`;
-  const start=restart=>quiz({box,key:'asd',title:'深度評估',ask:'過去 14 天，這種情況出現的頻率：',restart,items:Q.map(q=>({t:q[1],tag:DOM[DIM[q[0]-1][2]].n+'・'+DIM[q[0]-1][0]})),
+  const start=restart=>quiz({box,key:'asd2',title:'深度評估',ask:'以最近兩週的妳來看，這句話有多像妳？',scale:1,restart,items:Q.map(q=>({t:q[1],lo:q[4],hi:q[5],tag:DOM[DIM[q[0]-1][2]].n+'・'+DIM[q[0]-1][0]})),
     quit:()=>{location.hash='';route()},
-    done:ans=>{const all=store.get('asr',[]);const prev=recs().pop();all.push({d:today(),a:ans});store.set('asr',all);
+    done:ans=>{const all=store.get('asr',[]);const prev=recs().pop();all.push({d:today(),v:2,a:ans});store.set('asr',all);
       const r=calc(ans);location.hash='state';
       setTimeout(()=>{if(r.T===null)return;const s=stg(r.T);
         if(!prev)celebrate('起始基準建立完成',`妳目前在 ${STG[s][0]} ${STG[s][1]}。之後重新評估，就能看到自己的變化。`);
@@ -842,12 +869,12 @@ function renderReport(){
   else{const b=rs[0],r=rs[rs.length-1],two=rs.length>1;
     h+=`<div class="panel rise">${radar([...(two?[{v:b.dims,cls:'base'}]:[]),{v:r.dims,cls:'now',dots:1}])}<div class="legend">${two?'<span class="lg base"></span>起始基準（'+md(b.d)+'） ':''}<span class="lg now"></span>最新（${md(r.d)}）</div></div>`;
     if(!two)h+=`<div class="panel rise" style="--i:1;margin-top:12px"><p style="margin:0">起始基準已建立。<b>完成第二次評估</b>後，就能看到每個面向的前後變化。</p><p class="sub" style="margin:6px 0 0">建議間隔 2～4 週再重新評估，變化會比較明顯。</p></div>`;
-    else{const dT=Math.round((r.T-b.T)*10)/10;
-      h+=`<div class="stage rise" style="--i:1"><small>關係自在指數</small><div class="cmp">${b.T} → <b>${r.T}</b> <span class="${dT>0?'okc':dT<0?'noc':''}">（${dT>0?'+':''}${dT}）${dT>0?'▲':dT<0?'▼':'－'}</span></div><small>${STG[stg(b.T)][0]} ${STG[stg(b.T)][1]} → ${STG[stg(r.T)][0]} ${STG[stg(r.T)][1]}</small></div>
-      <div class="sec"><h2>各面向變化</h2><div class="panel">${DIM.map((d,k)=>{const x=b.dims[k],y=r.dims[k],df=x!==null&&y!==null?y-x:null;const pc=PATH[k].filter((_,j)=>done()[sid(k,j)]).length;return `<div class="cmprow"><span>${d[0]}${pc?`<small class="sub">・練了 ${pc} 關</small>`:''}</span><span>${x??'—'} → <b>${y??'—'}</b>${df===null?'':` <em class="${df>0?'okc':df<0?'noc':''}">（${df>0?'+':''}${df}）${df>0?'▲':df<0?'▼':'－'}</em>`}</span></div>`}).join('')}</div></div>
+    else{const pv=rs[rs.length-2];
+      h+=`<div class="stage rise" style="--i:1"><small>關係自在指數</small><div class="cmp"><b>${s10(r.T)}</b><span class="of">／10</span></div><p class="dline">較上次 ${dlt(pv.T,r.T)}${rs.length>2?`　較起點 ${dlt(b.T,r.T)}`:''}</p><small>${STG[stg(b.T)][0]} ${STG[stg(b.T)][1]} → ${STG[stg(r.T)][0]} ${STG[stg(r.T)][1]}</small></div>
+      <div class="sec"><h2>各面向變化</h2><p class="lead">最新分數，以及和上次（${md(pv.d)}）相比${rs.length>2?`；小字是起點（${md(b.d)}）的分數`:''}。</p><div class="panel">${DIM.map((d,k)=>{const y=r.dims[k];const pc=PATH[k].filter((_,j)=>done()[sid(k,j)]).length;return `<div class="cmprow"><span>${d[0]}${pc?`<small class="sub">・練了 ${pc} 關</small>`:''}</span><span class="cv"><b>${s10(y)}</b>／10 ${dlt(pv.dims[k],y)}${rs.length>2?`<small class="sub">起點 ${s10(b.dims[k])}</small>`:''}</span></div>`}).join('')}</div></div>
       <div class="sec"><h2>總分走勢</h2><div class="panel">${lineChart(rs)}</div></div>`}
     h+=reportProg(rs);
-    h+=`<div class="sec"><h2>評估紀錄</h2><div class="panel">${rs.slice().reverse().map((x,i)=>`<p class="pt"><span>${md(x.d)}${i===rs.length-1?'・起始基準':''}</span><b>${x.T}・${STG[stg(x.T)][0]}</b></p>`).join('')}</div></div>`}
+    h+=`<div class="sec"><h2>評估紀錄</h2><div class="panel">${rs.slice().reverse().map((x,i)=>`<p class="pt"><span>${md(x.d)}${i===rs.length-1?'・起始基準':''}</span><b>${s10(x.T)}／10・${STG[stg(x.T)][0]}</b></p>`).join('')}</div></div>`}
   h+=`<div class="sec"><h2>資料備份</h2><div class="panel"><p class="sub" style="margin-top:0">所有紀錄只存在這支手機的瀏覽器裡。換手機或清除瀏覽器資料前，請先匯出備份。</p>
   <div class="nav" style="margin-top:0"><button class="btn" id="exBtn">匯出備份</button><button class="btn ghost" id="imBtn">匯入備份</button></div><div id="dataArea"></div><button class="linkbtn danger" id="clrBtn">清除所有資料</button></div></div>`;
   box.innerHTML=h;dataUI();
@@ -864,7 +891,7 @@ function dataUI(){
       if(!o||o.app!=='chase-practice'||typeof o.data!=='object'){$('#imC').innerHTML='<p class="errmsg">這不是本練習本的備份資料。</p>';return}
       $('#imC').innerHTML='<p>匯入會覆蓋目前所有資料，確定嗎？</p><div class="nav" style="margin-top:6px"><button class="btn" id="imYes">確定覆蓋</button><button class="btn ghost" id="imNo">取消</button></div>';
       $('#imNo').onclick=()=>{area.innerHTML=''};
-      $('#imYes').onclick=()=>{KEYS.forEach(k=>{if(k in o.data)store.set(k,o.data[k]);else del(k)});renderCheck();renderReport();msg('匯入完成！')}}};
+      $('#imYes').onclick=()=>{KEYS.forEach(k=>{if(k in o.data)store.set(k,o.data[k]);else del(k)});migrate();renderCheck();renderReport();msg('匯入完成！')}}};
   $('#clrBtn').onclick=()=>{area.innerHTML='<p>這會刪除所有評估、練習與打卡紀錄，而且無法復原。建議先匯出備份。</p><div class="nav" style="margin-top:6px"><button class="btn danger" id="clYes">確定清除</button><button class="btn ghost" id="clNo">取消</button></div>';
     $('#clNo').onclick=()=>{area.innerHTML=''};$('#clYes').onclick=()=>{KEYS.forEach(del);renderCheck();renderReport();msg('已清除所有資料。')}};
 }
@@ -957,7 +984,7 @@ function renderPath(){
   const pd=pathDims(),nx=nextStep(),nb=baseDims(r).length,[st,tot]=pracDays();
   const more=r.dims.map((v,k)=>[v,k]).filter(x=>x[0]!==null&&!pd.includes(x[1])).sort((a,b)=>a[0]-b[0])[0];
   h+=nextCard(nx)+`<div class="tip rise" style="--i:1"><b>叮嚀</b>${esc(TIPS[tipI].t)}</div>`+LEG;
-  h+=pd.map((k,i)=>{const [c,N]=pathProg(k);return `<div class="path rise" style="--i:${i+2}"><div class="ph"><div><small>${i<nb?'弱項 '+(i+1)+'・測驗 '+r.dims[k]+' 分・12 面向中第 '+rankOf(r,k)+' 低':'加練・目前 '+(r.dims[k]??'—')+' 分'}</small><h3>${DIM[k][0]}</h3></div><b>${c} / ${N}${c===N?' ✓':''}</b></div><div class="bar sm"><i style="width:${c/N*100}%"></i></div>${stepList(k)}<button class="linkbtn" data-go="d${k+1}">看「${DIM[k][0]}」的所有練習 →</button></div>`}).join('');
+  h+=pd.map((k,i)=>{const [c,N]=pathProg(k);return `<div class="path rise" style="--i:${i+2}"><div class="ph"><div><small>${i<nb?'弱項 '+(i+1)+'・測驗 '+s10(r.dims[k])+'／10・12 面向中第 '+rankOf(r,k)+' 低':'加練・目前 '+s10(r.dims[k])+'／10'}</small><h3>${DIM[k][0]}</h3></div><b>${c} / ${N}${c===N?' ✓':''}</b></div><div class="bar sm"><i style="width:${c/N*100}%"></i></div>${stepList(k)}<button class="linkbtn" data-go="d${k+1}">看「${DIM[k][0]}」的所有練習 →</button></div>`}).join('');
   if(more)h+=`<div class="panel rise" style="--i:5;margin-top:12px"><p style="margin:0">${nx?'想多練一個面向嗎？':'路徑都完成了！除了重新評估，也可以加練下一個面向。'}</p><button class="btn ghost" id="addMore" style="margin-top:10px">加練「${DIM[more[1]][0]}」</button></div>`;
   h+=`<div class="panel rise" style="--i:6;margin-top:12px"><p class="pt" style="margin:0"><span>練習天數</span><b>連續 ${st} 天・累積 ${tot} 天</b></p></div>`;
   box.innerHTML=h;
@@ -976,10 +1003,10 @@ function lesson(k,j){const s=PATH[k][j],id=sid(k,j);if(LES[id])return LES[id];
   return dimTip(k)}
 function rankOf(r,k){return r.dims.map((v,x)=>[v,x]).filter(x=>x[0]!==null).sort((a,b)=>a[0]-b[0]).findIndex(x=>x[1]===k)+1}
 function why(k){const r=latest();if(!r)return '';
-  if(baseDims(r).includes(k))return `妳在 ${md(r.d)} 的測驗中，「${DIM[k][0]}」是 ${r.dims[k]} 分，在 12 個面向裡第 ${rankOf(r,k)} 低，所以優先從這裡練起。`;
-  if(pathDims().includes(k))return `這是妳選擇加練的面向（目前 ${r.dims[k]??'—'} 分）。`;
-  return `這是自由練習：「${DIM[k][0]}」目前 ${r.dims[k]??'—'} 分，不在優先路徑上，想練隨時都可以。`}
-function whyShort(k){const r=latest();if(!r)return '自由練習';return baseDims(r).includes(k)?`妳的弱項・${r.dims[k]} 分`:pathDims().includes(k)?'加練面向':'自由練習'}
+  if(baseDims(r).includes(k))return `妳在 ${md(r.d)} 的測驗中，「${DIM[k][0]}」是 ${s10(r.dims[k])}／10，在 12 個面向裡第 ${rankOf(r,k)} 低，所以優先從這裡練起。`;
+  if(pathDims().includes(k))return `這是妳選擇加練的面向（目前 ${s10(r.dims[k])}／10）。`;
+  return `這是自由練習：「${DIM[k][0]}」目前 ${s10(r.dims[k])}／10，不在優先路徑上，想練隨時都可以。`}
+function whyShort(k){const r=latest();if(!r)return '自由練習';return baseDims(r).includes(k)?`妳的弱項・${s10(r.dims[k])}／10`:pathDims().includes(k)?'加練面向':'自由練習'}
 function stepList(k){const dn=done(),cur=PATH[k].findIndex((_,j)=>!dn[sid(k,j)]);
   return `<ol class="stl">${PATH[k].map((st,j)=>{const d=dn[sid(k,j)],c=!d&&j===cur;return `<li><button class="sti${d?' done':c?' cur':' lock'}" data-step="${sid(k,j)}"><span class="sn">${d?'✓':c?j+1:LOCK}</span><span class="stx"><small>第 ${j+1} 關・${TYPE[st[0]]}</small>${esc(stepTitle(k,j))}</span><em class="sst">${d?'已完成':c?'現在這關':'未解鎖'}</em></button></li>`}).join('')}</ol>`}
 const LEG='<div class="legend2"><span><i class="lgd done"></i>已完成</span><span><i class="lgd cur"></i>現在這關</span><span><i class="lgd lock"></i>未解鎖</span></div>';
@@ -1052,7 +1079,7 @@ function renderLib(){
   const r=latest(),dn=done();
   $('#libBox').innerHTML=`<h2>練習庫</h2><p class="sub" style="margin:8px 0 16px">書裡的每個概念，都收在 12 個面向底下。點進去就能看到相關的原則、情境、求救演練和生活小任務。</p>
   ${DOM.map((dm,j)=>`<div class="dgrp rise" style="--i:${j}"><div class="dh"><b>${dm.n}</b></div>${DIM.map((d,k)=>{if(d[2]!==j)return '';const c=PATH[k].filter((_,x)=>dn[sid(k,x)]).length;
-    return `<button class="lrow" data-go="d${k+1}"><span><b>${d[0]}</b><small>原則 ${DP[k].length}・情境 ${DSC(k).length}・路徑 ${c}/${PATH[k].length} 關</small></span><span class="sc">${r&&r.dims[k]!==null?r.dims[k]:''}</span></button>`}).join('')}</div>`).join('')}
+    return `<button class="lrow" data-go="d${k+1}"><span><b>${d[0]}</b><small>原則 ${DP[k].length}・情境 ${DSC(k).length}・路徑 ${c}/${PATH[k].length} 關</small></span><span class="sc">${r&&r.dims[k]!==null?s10(r.dims[k]):''}</span></button>`}).join('')}</div>`).join('')}
   <div class="sec"><h2>全部內容</h2><div class="tools"><button data-go="practice">全部情境練一輪</button><button data-go="cards">原則速查（14 張）</button><button data-go="sos">即時求救</button></div></div>`;
 }
 
@@ -1061,7 +1088,7 @@ function renderDim(k){
   const r=latest(),pf=store.get('prof',{})[k+1],[c,N]=pathProg(k),sc=DSC(k),d=DIM[k];
   $('#dimBox').innerHTML=`<button class="linkbtn" data-go="lib">← 練習庫</button>
   <p class="crumb">${DOM[d[2]].n}</p><h2>${d[0]}</h2><p class="sub" style="margin:6px 0 12px">${d[3]}</p>
-  <div class="two2" style="margin-top:0"><div class="panel"><small class="sub">最新分數</small><div class="mid">${r&&r.dims[k]!==null?r.dims[k]:'—'}</div></div><div class="panel"><small class="sub">練習熟練度</small><div class="mid">${pf&&pf.t?Math.round(pf.c/pf.t*100)+'%':'—'}</div></div></div>
+  <div class="two2" style="margin-top:0"><div class="panel"><small class="sub">最新分數</small><div class="mid">${r&&r.dims[k]!==null?s10(r.dims[k])+'<small class="of">／10</small>':'—'}</div></div><div class="panel"><small class="sub">練習熟練度</small><div class="mid">${pf&&pf.t?Math.round(pf.c/pf.t*100)+'%':'—'}</div></div></div>
   <div class="tip"><b>叮嚀</b>${esc(dimTip(k))}</div>
   <div class="sec"><h2>核心概念</h2><div class="panel"><p style="margin:0">${DCON[k]}</p></div></div>
   <div class="sec"><h2>練習路徑</h2>${LEG}<div class="path"><div class="ph"><div><small>由淺入深，一關一關來</small></div><b>${c} / ${N}</b></div><div class="bar sm"><i style="width:${c/N*100}%"></i></div>${stepList(k)}</div></div>
@@ -1073,7 +1100,7 @@ function renderDim(k){
 }
 function statePath(r){const pd=pathDims();
   return `<div class="sec" style="margin-top:18px"><h2>妳的成長路徑</h2><p class="lead">依這次最弱的面向生成，一關一關往上走，練完再重新評估。</p>${nextCard(nextStep())}
-  <div class="panel" style="margin-top:12px">${pd.map(k=>{const [c,N]=pathProg(k);return `<div class="drow" data-go="d${k+1}"><div class="dl"><span>${DIM[k][0]}（${r.dims[k]} 分）</span><b>${c} / ${N} 關</b></div><div class="bar sm"><i style="width:${c/N*100}%"></i></div></div>`}).join('')}
+  <div class="panel" style="margin-top:12px">${pd.map(k=>{const [c,N]=pathProg(k);return `<div class="drow" data-go="d${k+1}"><div class="dl"><span>${DIM[k][0]}（${s10(r.dims[k])}／10）</span><b>${c} / ${N} 關</b></div><div class="bar sm"><i style="width:${c/N*100}%"></i></div></div>`}).join('')}
   <button class="linkbtn" data-go="path">看完整路徑 →</button></div></div>`}
 function reportProg(rs){const pd=pathDims(),dn=done(),last=rs[rs.length-1],since=Object.values(dn).filter(d=>typeof d==='string'&&d>=last.d).length,tot=Object.keys(dn).length;
   const anyDone=pd.some(k=>{const p=pathProg(k);return p[0]===p[1]});
@@ -1082,9 +1109,9 @@ function reportProg(rs){const pd=pathDims(),dn=done(),last=rs[rs.length-1],since
   ${since>=3||anyDone?`<div class="tip" style="margin-bottom:0"><b>可以重測了</b>妳已經練了 ${since} 關，去重新評估，看看「${pd.map(k=>DIM[k][0]).join('」「')}」的分數有沒有上升。<div style="margin-top:10px"><button class="btn" data-go="assess">重新評估</button></div></div>`:`<p class="sub" style="margin:6px 0 0">完成幾關之後，再回來重新評估，就能看到練習帶來的變化。</p><button class="linkbtn" data-go="path">繼續練習 →</button>`}</div></div>`}
 
 function homeStat(){const rs=recs(),r=rs[rs.length-1],el=$('#stDesc');if(!el)return;
-  el.textContent=r&&r.T!==null?`目前 ${STG[stg(r.T)][0]} ${STG[stg(r.T)][1]}・${r.T} 分`:'還沒評估，先做一次深度評估吧'}
+  el.textContent=r&&r.T!==null?`目前 ${STG[stg(r.T)][0]} ${STG[stg(r.T)][1]}・${s10(r.T)}／10`:'還沒評估，先做一次深度評估吧'}
 
-renderCheck();renderCards();route();
+migrate();renderCheck();renderCards();route();
 }
 </script>
 </body>
