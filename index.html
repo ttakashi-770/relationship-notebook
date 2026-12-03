@@ -338,6 +338,33 @@ footer .help{font-size:13px;margin:12px 0 0}
 .dl2{font-style:normal;font-weight:700;font-size:13px;margin-left:6px;white-space:nowrap}
 .dline{margin:4px 0 0;font-size:14px}.dline .dl2{margin-left:2px}
 .cv{text-align:right;font-variant-numeric:tabular-nums}.cv small{display:block;font-size:12px}
+/* ===== 延伸模組 ===== */
+.note{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:0 4px 14px rgb(230 79 120/.08);border-left:4px solid var(--gold)}
+.note b{font-size:14px}.note p{margin:6px 0;font-size:14px;line-height:1.7}.note small{font-size:12px;color:var(--mute)}
+.fl{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:14px;font-weight:500}
+.fl.col{flex-direction:column;align-items:stretch;gap:6px;margin-top:12px}
+.fl:first-child:has(#wArea){flex-direction:column;align-items:stretch;gap:6px}
+.gn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--peach);color:var(--berry);font-size:13px;font-weight:700}
+.inp{flex:1;width:100%;font:16px/1.5 var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid light-dark(#d9d9de,#55555c);border-radius:12px;padding:10px 12px;min-height:46px}
+.inp:focus{outline:0;border-color:var(--berry);box-shadow:0 0 0 4px color-mix(in srgb,var(--berry) 15%,transparent)}
+.ta2{min-height:80px;resize:vertical;font-size:15px}
+.w6g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.w6g i{height:14px;border-radius:99px;background:var(--line);transition:background .4s}
+.w6g i.on{background:linear-gradient(90deg,#ffb547,#ff7a9c);animation:tick .45s cubic-bezier(.2,.9,.3,1.8)}
+.wgo{display:flex;gap:10px;align-items:center}
+.ck{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;border:1.5px solid light-dark(#d9d9de,#55555c)}
+.ch.sel .ck{border-color:currentColor}
+.wdi{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}.wdi:last-of-type{border-bottom:0}
+.wdi b{display:block;font-size:13px;color:var(--berry)}.wdi span{display:block}.wdi span::before{content:"・"}
+.tools button.on{background:var(--berry);border-color:var(--berry);color:var(--berry-ink)}
+.bh{display:flex;gap:10px;align-items:center;text-align:left}.bh small{display:block;font-size:12px;font-weight:500;color:var(--berry)}
+.bn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--peach);color:var(--berry);font-size:13px}
+.bsay{background:var(--peach);border-radius:14px;padding:12px 14px;margin:0 0 10px;font-size:15px}.bsay b,.bp b{display:block;font-size:12px;color:var(--berry)}
+.bp{margin:0 0 10px;font-size:14px}
+.tgs{display:flex;gap:8px;flex-wrap:wrap}
+.tg{border:1.5px solid light-dark(#d9d9de,#55555c);background:var(--card);border-radius:99px;min-height:40px;padding:0 14px;font-size:14px;font-weight:500}
+.tg.on{background:var(--berry);border-color:var(--berry);color:var(--berry-ink)}
+.bcard .sbody .btn{margin-top:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}.float{display:none}}
 </style>
 </head>
@@ -365,7 +392,7 @@ footer .help{font-size:13px;margin:12px 0 0}
       <button class="entry rise" style="--i:3" data-go="assess"><span class="ic c3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><strong>深度評估</strong><span class="d">36 題・約 5～7 分鐘</span></span></button>
       <button class="entry rise" style="--i:4" data-go="report"><span class="ic c4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/></svg></span><span><strong>成長報告</strong><span class="d">前後測對比與練習進度</span></span></button>
     </div>
-    <div class="tools"><button data-go="lib">練習庫・12 面向</button><button data-go="balance">生活重心</button><button data-go="tri">三角關係模組</button></div>
+    <div class="tools"><button data-go="wins">小勝利存摺</button><button data-go="bound">溫和界線卡</button><button data-go="lib">練習庫・12 面向</button><button data-go="balance">生活重心</button><button data-go="tri">三角關係模組</button></div>
   </div>
 </section>
 
@@ -408,6 +435,8 @@ footer .help{font-size:13px;margin:12px 0 0}
 <section class="view" id="v-dim"><div class="wrap" id="dimBox"></div></section>
 <section class="view" id="v-step"><div class="wrap" id="stepBox"></div></section>
 <section class="view" id="v-go"><div class="wrap" id="goBox"></div></section>
+<section class="view" id="v-wins"><div class="wrap" id="winsBox"></div></section>
+<section class="view" id="v-bound"><div class="wrap" id="boundBox"></div></section>
 <section class="view" id="v-state"><div class="wrap" id="stateBox"></div></section>
 <section class="view" id="v-assess"><div class="wrap" id="assessBox"></div></section>
 <section class="view" id="v-balance"><div class="wrap" id="balBox"></div></section>
@@ -604,7 +633,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').classLis
 
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2800)}
 /* 路由 */
-const views=['home','practice','sos','cards','state','assess','balance','report','tri','lib','path','dim','step','go'];
+const views=['home','practice','sos','cards','state','assess','balance','report','tri','lib','path','dim','step','go','wins','bound'];
 function route(){
   let h=location.hash.slice(1),m,v;if(h==='daily')h='path';
   if((m=h.match(/^d(\d{1,2})s(\d{1,2})$/))&&PATH[m[1]-1]&&PATH[m[1]-1][m[2]-1]){v='step';renderStep(m[1]-1,m[2]-1)}
@@ -613,7 +642,7 @@ function route(){
   views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   $('#back').classList.toggle('on',v!=='home');
   if(v==='practice'&&!$('#practice').innerHTML)startPractice();
-  ({home:renderHome,state:renderState,assess:renderAssess,balance:renderBal,report:renderReport,tri:renderTri,lib:renderLib,path:renderPath,go:renderGo})[v]?.();
+  ({home:renderHome,state:renderState,assess:renderAssess,balance:renderBal,report:renderReport,tri:renderTri,lib:renderLib,path:renderPath,go:renderGo,wins:renderWins,bound:renderBound})[v]?.();
   $('#sheet').classList.remove('on');
   $('#v-'+v).querySelectorAll('.rise').forEach(x=>x.classList.remove('risen'));
   window.scrollTo(0,0);
@@ -704,7 +733,7 @@ const TRI=[
 ['選擇彈性','我知道自己有不只一個選擇，包括維持、調整或離開。',0,'寫下維持、調整、離開三種選項各自的樣子，不急著選。',['覺得自己別無選擇', '偶爾想到有選擇，大多覺得沒有', '一半一半', '大多知道自己有選擇', '很清楚有好幾種選擇']]];
 const BAL=['感情','工作／學業','朋友','家庭','興趣／成長','健康／自我照顧'];
 const BALC=['#ff7a9c','#ffb547','#3fbf8f','#a48bff','#5fb3f0','#f08a5d'];
-const KEYS=['chk','best','plays','asr','asd','asd2','tri','trd','trd2','bal','balh','prof','daily','steps','pathx','tipN'];
+const KEYS=['chk','best','plays','asr','asd','asd2','tri','trd','trd2','bal','balh','prof','daily','steps','pathx','tipN','wins6','wins6h','wdiary','bcards','bweek'];
 const del=k=>{try{localStorage.removeItem(k)}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const md=d=>{const p=String(d).split('-');return p.length===3?(+p[1])+'/'+(+p[2]):esc(d)};
@@ -978,12 +1007,13 @@ function renderHome(){
 function renderPath(){
   const box=$('#pathBox'),r=latest();
   let h=`<h2>成長路徑</h2><p class="sub" style="margin:8px 0 14px">測驗 → 找出最需要練的面向 → 一關一關往上走 → 重新評估看進步。</p>`;
-  if(!r){box.innerHTML=h+nextCard(null)+`<div class="panel rise" style="--i:1;margin-top:12px"><h3>想先自由練習？</h3><p class="sub">可以先從練習庫挑一個面向，或把全部情境練一輪。</p><div class="nav" style="margin-top:6px"><button class="btn ghost" data-go="lib">練習庫</button><button class="btn ghost" data-go="practice">全部情境練一輪</button></div></div>`;return}
+  if(!r){box.innerHTML=h+nextCard(null)+`<div class="panel rise" style="--i:1;margin-top:12px"><h3>想先自由練習？</h3><p class="sub">可以先從練習庫挑一個面向，或把全部情境練一輪。</p><div class="nav" style="margin-top:6px"><button class="btn ghost" data-go="lib">練習庫</button><button class="btn ghost" data-go="practice">全部情境練一輪</button></div></div>`+extHTML([]);return}
   const pd=pathDims(),nx=nextStep(),nb=baseDims(r).length,[st,tot]=pracDays();
   const more=r.dims.map((v,k)=>[v,k]).filter(x=>x[0]!==null&&!pd.includes(x[1])).sort((a,b)=>a[0]-b[0])[0];
   h+=nextCard(nx)+`<div class="tip rise" style="--i:1"><b>叮嚀</b>${esc(TIPS[tipI].t)}</div>`+LEG;
   h+=pd.map((k,i)=>{const [c,N]=pathProg(k);return `<div class="path rise" style="--i:${i+2}"><div class="ph"><div><small>${i<nb?'弱項 '+(i+1)+'・測驗 '+s10(r.dims[k])+'／10・12 面向中第 '+rankOf(r,k)+' 低':'加練・目前 '+s10(r.dims[k])+'／10'}</small><h3>${DIM[k][0]}</h3></div><b>${c} / ${N}${c===N?' ✓':''}</b></div><div class="bar sm"><i style="width:${c/N*100}%"></i></div>${stepList(k)}<button class="linkbtn" data-go="d${k+1}">看「${DIM[k][0]}」的所有練習 →</button></div>`}).join('');
   if(more)h+=`<div class="panel rise" style="--i:5;margin-top:12px"><p style="margin:0">${nx?'想多練一個面向嗎？':'路徑都完成了！除了重新評估，也可以加練下一個面向。'}</p><button class="btn ghost" id="addMore" style="margin-top:10px">加練「${DIM[more[1]][0]}」</button></div>`;
+  h+=extHTML(pd);
   h+=`<div class="panel rise" style="--i:6;margin-top:12px"><p class="pt" style="margin:0"><span>練習天數</span><b>連續 ${st} 天・累積 ${tot} 天</b></p></div>`;
   box.innerHTML=h;
   const a=$('#addMore');if(a)a.onclick=()=>{const px=store.get('pathx',{}),n=recs().length,ds=px&&px.n===n&&Array.isArray(px.dims)?px.dims:[];store.set('pathx',{n,dims:[...ds,more[1]]});renderPath()};
@@ -1078,7 +1108,7 @@ function renderLib(){
   $('#libBox').innerHTML=`<h2>練習庫</h2><p class="sub" style="margin:8px 0 16px">書裡的每個概念，都收在 12 個面向底下。點進去就能看到相關的原則、情境、求救演練和生活小任務。</p>
   ${DOM.map((dm,j)=>`<div class="dgrp rise" style="--i:${j}"><div class="dh"><b>${dm.n}</b></div>${DIM.map((d,k)=>{if(d[2]!==j)return '';const c=PATH[k].filter((_,x)=>dn[sid(k,x)]).length;
     return `<button class="lrow" data-go="d${k+1}"><span><b>${d[0]}</b><small>原則 ${DP[k].length}・情境 ${DSC(k).length}・路徑 ${c}/${PATH[k].length} 關</small></span><span class="sc">${r&&r.dims[k]!==null?s10(r.dims[k]):''}</span></button>`}).join('')}</div>`).join('')}
-  <div class="sec"><h2>全部內容</h2><div class="tools"><button data-go="practice">全部情境練一輪</button><button data-go="cards">原則速查（14 張）</button><button data-go="sos">即時求救</button></div></div>`;
+  <div class="sec"><h2>全部內容</h2><div class="tools"><button data-go="practice">全部情境練一輪</button><button data-go="cards">原則速查（14 張）</button><button data-go="sos">即時求救</button><button data-go="wins">小勝利存摺</button><button data-go="bound">溫和界線卡</button></div></div>`;
 }
 
 /* 面向頁 */
@@ -1105,6 +1135,133 @@ function reportProg(rs){const pd=pathDims(),dn=done(),last=rs[rs.length-1],since
   return `<div class="sec"><h2>練習進度</h2><div class="panel">${pd.map(k=>{const [c,N]=pathProg(k);return `<div class="drow"><div class="dl"><span>${DIM[k][0]}</span><b>已完成 ${c} / ${N} 關</b></div><div class="bar sm"><i style="width:${c/N*100}%"></i></div></div>`}).join('')}
   <p class="sub" style="margin:8px 0 0">累積完成 ${tot} 關・自 ${md(last.d)} 評估後完成 ${since} 關</p>
   ${since>=3||anyDone?`<div class="tip" style="margin-bottom:0"><b>可以重測了</b>妳已經練了 ${since} 關，去重新評估，看看「${pd.map(k=>DIM[k][0]).join('」「')}」的分數有沒有上升。<div style="margin-top:10px"><button class="btn" data-go="assess">重新評估</button></div></div>`:`<p class="sub" style="margin:6px 0 0">完成幾關之後，再回來重新評估，就能看到練習帶來的變化。</p><button class="linkbtn" data-go="path">繼續練習 →</button>`}</div></div>`}
+
+/* 延伸模組 */
+/* ===== 模組 A：小勝利存摺 ===== */
+const W6EX=['例如：今天開口說出一個小需要','例如：拒絕一件不想做的小事','例如：準時完成一件小工作','例如：主動傳一則訊息給朋友','例如：睡前寫下今天的感受','例如：對自己說一句肯定的話'];
+const WTIPS=[['卡關時，先去容易的地方贏幾次','在某個領域一直卡住時，先換到比較有把握的地方，累積幾次「我做到了」，找回手感，再回來面對難題。'],
+['剛贏完，先慶祝再前進','完成一個目標後，別急著馬上挑最難的。留一點時間慶祝、回味和消化，讓這次的成功真正被記住。'],
+['女生更值得刻意記錄小勝利','很多女生從小被教要謙虛、別張揚，習慣把成就說成「沒什麼」。正因如此，更值得刻意把小勝利寫下來，好好為自己慶祝。']];
+const dkey=dt=>dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+function renderWins(){
+  const box=$('#winsBox');
+  box.innerHTML=`<h2>小勝利存摺</h2><p class="sub" style="margin:8px 0 14px">自信不是想出來的，是一次又一次「我做到了」累積出來的。這裡有兩個工具，幫妳把小小的成功存起來。</p>
+  <div class="note rise"><b>為什麼是「小」勝利？</b><p>2017 年《Science》期刊上，胡海嵐團隊發表的小鼠研究發現：累積勝利的經驗，會強化通往前額葉的神經通路，讓之後更容易再贏；勝利次數太少的小鼠，則會回到原本的狀態。這帶給我們一個練習上的啟發：連續幾次小成功，往往比單次的大成功更能累積信心。</p><small>這是練習設計的靈感，不是醫學結論。</small></div>
+  <div class="sec"><h2>六連勝挑戰</h2><p class="lead">選一個想建立信心的領域，寫下 6 個簡單到幾乎不會失敗的小目標，一個一個完成。</p><div id="w6"></div></div>
+  <div class="sec"><h2>勝利日記</h2><p class="lead">每天記下 3 件今天做成的小事。再小都算，例如準時起床、回了一封信、喝夠了水。</p><div id="wd"></div></div>
+  <div class="sec"><h2>卡關時的提醒</h2><div class="pcards">${WTIPS.map((t,i)=>`<div class="pcard rise" style="--i:${i}"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')}</div></div>`;
+  drawW6();drawWD();
+}
+function drawW6(){
+  const el=$('#w6'),w=store.get('wins6',null),hist=store.get('wins6h',[]);
+  const histHTML=Array.isArray(hist)&&hist.length?`<details class="panel" style="margin-top:12px"><summary>已完成的挑戰（${hist.length} 輪）</summary>${hist.slice().reverse().map(x=>`<p class="pt"><span>${esc(x.area)}</span><b>${md(x.done)}</b></p>`).join('')}</details>`:'';
+  if(!w||!Array.isArray(w.goals)){
+    el.innerHTML=`<div class="panel rise"><label class="fl">想建立信心的領域<input class="inp" id="wArea" maxlength="30" placeholder="例如：表達自己的需要"></label>
+    ${W6EX.map((p,i)=>`<label class="fl"><span class="gn">${i+1}</span><input class="inp" id="wg${i}" maxlength="60" placeholder="${p}"></label>`).join('')}
+    <p class="errmsg" id="wErr"></p><button class="btn" id="wStart">開始六連勝挑戰</button></div>${histHTML}`;
+    $('#wStart').onclick=()=>{const area=$('#wArea').value.trim(),gs=W6EX.map((_,i)=>$('#wg'+i).value.trim());
+      if(!area||gs.some(g=>!g)){$('#wErr').textContent='請寫下領域和 6 個小目標。越簡單越好，簡單到幾乎不會失敗。';return}
+      store.set('wins6',{area,goals:gs.map(t=>({t,d:null})),start:today()});drawW6()};return}
+  const n=w.goals.filter(g=>g.d).length,all=n===6;
+  el.innerHTML=`<div class="panel rise"><p class="crumb" style="margin:0">挑戰領域</p><h3 style="font-size:18px">${esc(w.area)}</h3>
+  <div class="w6g" aria-label="完成 ${n} / 6">${w.goals.map(g=>`<i class="${g.d?'on':''}"></i>`).join('')}</div><p class="sub" style="margin:4px 0 10px">已完成 ${n} / 6</p>
+  <div class="chs">${w.goals.map((g,i)=>`<button class="ch wgo${g.d?' sel':''}" data-wg="${i}"><span class="ck">${g.d?'✓':i+1}</span>${esc(g.t)}</button>`).join('')}</div>
+  ${all?`<div class="okbox" style="margin-top:12px">六連勝達成！妳在「${esc(w.area)}」連續做到了 6 次。</div><div class="nav"><button class="btn" id="wNew">存起來，開始新一輪</button></div>`:
+  `<button class="linkbtn" id="wQuit">重新設定這一輪</button><div id="wQc"></div>`}</div>${histHTML}`;
+  el.querySelectorAll('[data-wg]').forEach(b=>b.onclick=()=>{const i=+b.dataset.wg,was=n;w.goals[i].d=w.goals[i].d?null:today();store.set('wins6',w);drawW6();
+    const nb=$(`[data-wg="${i}"]`);if(w.goals[i].d&&nb)burst(nb,true);
+    if(was===5&&w.goals.every(g=>g.d))setTimeout(()=>celebrate('六連勝達成！',`妳在「${w.area}」連續做到了 6 次。先停下來好好慶祝，讓這份「我做得到」被記住，再決定下一步。`),500)});
+  const nw=$('#wNew');if(nw)nw.onclick=()=>{const h=store.get('wins6h',[]);h.push({area:w.area,goals:w.goals.map(g=>g.t),done:today()});store.set('wins6h',h);del('wins6');drawW6()};
+  const q=$('#wQuit');if(q)q.onclick=()=>{$('#wQc').innerHTML='<p class="sub">要清掉這一輪的目標和進度，重新設定嗎？</p><div class="nav" style="margin-top:4px"><button class="btn ghost" id="wQy">重新設定</button><button class="btn ghost" id="wQn">繼續這一輪</button></div>';
+    $('#wQy').onclick=()=>{del('wins6');drawW6()};$('#wQn').onclick=()=>{$('#wQc').innerHTML=''}};
+}
+function drawWD(more){
+  const el=$('#wd');let d=store.get('wdiary',{});if(!d||typeof d!=='object'||Array.isArray(d))d={};
+  const t=today(),cur=Array.isArray(d[t])?d[t]:[];
+  const has=k=>Array.isArray(d[k])&&d[k].some(x=>x);
+  let st=0;{const dt=new Date();if(!has(t))dt.setDate(dt.getDate()-1);while(has(dkey(dt))){st++;dt.setDate(dt.getDate()-1)}}
+  const days=Object.keys(d).filter(has).sort().reverse(),past=days.filter(k=>k!==t),show=more?past:past.slice(0,5);
+  el.innerHTML=`<div class="panel rise"><p class="crumb" style="margin:0">今天 ${md(t)}</p>
+  ${[0,1,2].map(i=>`<label class="fl"><span class="gn">${i+1}</span><input class="inp" id="wd${i}" maxlength="60" value="${esc(cur[i]||'')}" placeholder="${['例如：準時起床','例如：回了一封拖很久的信','例如：拒絕了一件不想做的事'][i]}"></label>`).join('')}
+  <button class="btn" id="wdSave">${has(t)?'更新今天的勝利':'存下今天的勝利'}</button>
+  <p class="pt" style="margin:12px 0 0"><span>勝利日記</span><b>連續 ${st} 天・累積 ${days.length} 天</b></p></div>
+  ${past.length?`<div class="panel" style="margin-top:12px"><h3>過往紀錄</h3>${show.map(k=>`<div class="wdi"><b>${md(k)}</b>${d[k].filter(x=>x).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`).join('')}${past.length>5&&!more?`<button class="linkbtn" id="wdMore">看全部 ${past.length} 天</button>`:''}</div>`:''}`;
+  $('#wdSave').onclick=()=>{const v=[0,1,2].map(i=>$('#wd'+i).value.trim());if(!v.some(x=>x)){toast('先寫下至少一件今天做成的小事吧。');return}
+    const first=!has(t);d[t]=v;store.set('wdiary',d);drawWD(more);burst($('#wdSave'),true);toast(first?'存好了！今天也贏了。':'已更新今天的勝利。')};
+  const m=$('#wdMore');if(m)m.onclick=()=>drawWD(true);
+}
+
+/* ===== 模組 B：溫和有界線的表達 ===== */
+// [情境, 可以說／做, 背後的心法, 小練習]
+const BC=[
+['被冒犯時，先停兩秒','先吸一口氣，在心裡數到二再開口。需要的話可以說：「我想一下再回你。」','第一時間的反應，常常是情緒在替妳說話。停兩秒，就把「怎麼回應」的選擇權拿回自己手上。','今天遇到讓妳皺眉的話時，刻意停兩秒再回應。'],
+['拒絕時，不必編長理由','「這次不行，謝謝你想到我。」','理由講得越長，越像在請對方批准。簡短的拒絕一樣有禮貌，而且更清楚。','這週練習一次只用一句話拒絕，不加「因為……」。'],
+['被陰陽怪氣時，不接招','只回應字面意思：「好，我知道了。」或平靜地問：「你是想說什麼嗎？」','話裡帶刺，是在等妳接招。妳不接，刺就沒有落點。','下次聽到酸話時，選一個中性的回應，不反諷回去。'],
+['不主動交出底牌','被問到家境、收入時，輕鬆帶過：「還過得去啦，你呢？」','信任還沒建立之前，把某些資訊留給自己是保護，不是不真誠。','想一想哪些事妳只想讓信任的人知道，在心裡列出來。'],
+['被打斷時，平靜說完','用平常的音量說：「等一下，讓我說完。」','把話說完是基本的尊重。提出來不需要生氣，只需要清楚。','這週被打斷時，試著平靜地說一次這句話。'],
+['不舒服的玩笑，不陪笑','不跟著笑，淡淡地說：「這個我不覺得好笑。」然後換個話題。','陪笑很容易被當成默許；不笑，本身就是一個清楚的訊號。','下次遇到讓妳不舒服的玩笑，練習保持平靜的表情，不陪笑。'],
+['用肯定句表達合理需要','把「我可以坐這裡嗎？」換成「我坐這裡。」把「可以給我一點時間嗎？」換成「我需要十分鐘。」','合理的需要不必先請求許可。肯定句會讓人感覺妳很穩。','今天把一句「我可以……嗎？」改成肯定句說出口。'],
+['對方越激動，自己越慢','放慢語速、降低音量：「我們慢慢說。」','情緒會傳染，穩定也會。妳慢下來，場面就有機會一起降溫。','下次對話變激烈時，刻意把說話速度放慢一點。'],
+['不替別人的情緒買單','「我知道你不開心，但這不是我能替你負責的。」','同理不等於承擔。別人的情緒，最後要由他自己照顧。','回想一次妳為別人的情緒道歉的經驗，想想那其實是誰的責任。'],
+['第一次越界，就溫和說出來','「這個我不太舒服，下次別這樣喔。」','第一次溫和地說清楚最容易；忍到第十次才說，往往就變成爆發。','寫下一件最近讓妳不舒服、還沒說出口的小事，想好一句溫和的說法。'],
+['走路抬頭挺胸','肩膀放鬆、下巴微收、抬頭往前看，步伐穩穩的。','姿態會影響別人怎麼看妳，也會影響妳怎麼感覺自己。','今天出門時，提醒自己三次抬頭挺胸。'],
+['被甩鍋時，拿出紀錄','「我們來對一下當時的訊息紀錄。」','用事實說話，比爭誰對誰錯更有力，也不必動氣。','重要的約定和交辦事項，養成用文字留下紀錄的習慣。'],
+['不給空頭承諾','不打算請就別說「改天請你吃飯」，改說：「謝謝你，真的幫了我大忙。」','說到做到的人，話才有分量。感謝可以用別的方式誠懇表達。','這週留意自己有沒有說出做不到的客套承諾。'],
+['被問隱私時，輕鬆反問','「怎麼突然想問這個？」或笑笑說：「這個先保密。」','不想回答的問題，妳有權不回答。輕鬆的語氣，能同時守住界線和氣氛。','準備一句屬於妳自己的輕鬆回應，隨時可以拿出來用。'],
+['說完就停，不追著解釋','把決定說清楚之後就停下來，讓安靜停留一會兒。','追著解釋會讓立場變軟。說清楚一次，就夠了。','下次表達完一個決定，在心裡數五秒，不急著補充。'],
+['被質疑時，先問一句','「你怎麼會這樣問？」','先了解對方的出發點，再決定要不要解釋。妳不需要急著證明自己。','下次被質疑時，先問一句，再決定怎麼回應。'],
+['不陪聊負能量，適時轉話題','聽一會兒之後溫和轉換：「這件事真的很辛苦。對了，你最近有什麼開心的事嗎？」','關心別人，不等於要一直泡在負面情緒裡。妳的能量也需要保護。','這週練習一次溫和地轉換話題。'],
+['離開不適合的人，不寫長篇','簡短而清楚：「謝謝這段時間，我覺得我們不適合，祝你好。」','長篇解釋常常變成邀請對方辯論；簡短，是替彼此留下體面。','想一想，如果需要結束一段關係，妳會用哪一句話。'],
+['眼神穩定','說話時看著對方的眼睛或眉心附近，自然地停留，不急著移開。','穩定的眼神會傳達「我是認真的」，不需要提高音量。','今天和人說話時，練習讓眼神多停留一下再移開。'],
+['溫和，但不好騙','「聽起來不錯，我想一想，再回覆你。」','溫柔是妳的選擇，不代表沒有判斷。重要的事，不必當場答應。','這週遇到推銷或請託時，練習先說「我想一想」。']];
+const weekStart=()=>{const d=new Date(),w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return dkey(d)};
+let bFilter='all';
+function bState(){const s=store.get('bcards',{});return s&&typeof s==='object'&&!Array.isArray(s)?s:{}}
+function renderBound(){
+  const box=$('#boundBox');
+  box.innerHTML=`<h2>溫和有界線的表達</h2><p class="sub" style="margin:8px 0 14px">20 個日常微習慣。核心是不被情緒牽著走、把界線說清楚，同時保持溫和，不冷漠、不操控。</p>
+  <div class="safe rise"><b>界線是保護自己，不是冷戰或懲罰對方</b><p>如果妳在關係裡感到害怕，或有安全上的疑慮，請先求助：113 保護專線（<a href="tel:113">113</a>，24 小時）、安心專線 <a href="tel:1925">1925</a>。</p></div>
+  <div class="sec"><h2>本週練習 3 張</h2><div id="bw"></div></div>
+  <div class="sec"><h2>全部卡片</h2><div class="tools" id="bf" style="margin:0 0 12px"></div><div class="sos" id="bl"></div></div>`;
+  drawBW();drawBL();
+}
+function drawBW(){
+  const el=$('#bw'),wk=weekStart(),bw=store.get('bweek',null),s=bState();
+  const ids=bw&&bw.wk===wk&&Array.isArray(bw.ids)?bw.ids.filter(i=>BC[i]):[];
+  const pick=()=>{const tried=i=>s[i]&&s[i].t>=wk;const sh=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    const all=BC.map((_,i)=>i),old=ids;const want=sh(all.filter(i=>s[i]&&s[i].w&&!tried(i)&&!old.includes(i))),rest=sh(all.filter(i=>!(s[i]&&s[i].w)&&!tried(i)&&!old.includes(i))),any=sh(all.filter(i=>!old.includes(i)));
+    const out=[...new Set([...want,...rest,...any])].slice(0,3);store.set('bweek',{wk,ids:out});drawBW()};
+  if(!ids.length){el.innerHTML=`<div class="panel rise"><p style="margin:0">這週還沒挑卡片。會優先從妳標記「想練習」的卡片裡挑，再補上還沒試過的。</p><button class="btn" id="bPick" style="margin-top:12px">幫我挑 3 張</button></div>`;$('#bPick').onclick=pick;return}
+  el.innerHTML=`<div class="panel rise"><p class="sub" style="margin:0 0 6px">本週（${md(wk)} 起）</p>${ids.map(i=>{const ok=s[i]&&s[i].t>=wk;return `<button class="lrow" data-bj="${i}"><span><b>${ok?'✓ ':''}${esc(BC[i][0])}</b><small>${ok?'這週試過了':'點開看說法與小練習'}</small></span><span class="sc"></span></button>`}).join('')}
+  <p class="sub" style="margin:8px 0 0">已試過 ${ids.filter(i=>s[i]&&s[i].t>=wk).length} / 3 張</p><button class="linkbtn" id="bRe">換一組</button></div>`;
+  el.querySelectorAll('[data-bj]').forEach(b=>b.onclick=()=>{bFilter='all';drawBL();const it=$('#bc'+b.dataset.bj);if(it){it.classList.add('open');it.scrollIntoView({behavior:'smooth',block:'start'})}});
+  $('#bRe').onclick=pick;
+}
+function drawBL(){
+  const s=bState(),wk=weekStart(),tried=i=>s[i]&&s[i].t>=wk,want=i=>s[i]&&s[i].w;
+  const nw=BC.filter((_,i)=>want(i)).length,nt=BC.filter((_,i)=>tried(i)).length;
+  $('#bf').innerHTML=[['all',`全部 ${BC.length}`],['want',`想練習 ${nw}`],['tried',`這週試過了 ${nt}`]].map(f=>`<button class="${bFilter===f[0]?'on':''}" data-bfl="${f[0]}">${f[1]}</button>`).join('');
+  const list=BC.map((_,i)=>i).filter(i=>bFilter==='all'||(bFilter==='want'?want(i):tried(i)));
+  $('#bl').innerHTML=list.length?list.map((i,k)=>{const c=BC[i],x=s[i]||{};return `<div class="sitem bcard rise" style="--i:${Math.min(k,8)}" id="bc${i}"><button data-bo="${i}"><span class="bh"><span class="bn">${i+1}</span><span>${esc(c[0])}${want(i)||tried(i)?`<small>${[want(i)?'想練習':'',tried(i)?'這週試過了':''].filter(Boolean).join('・')}</small>`:''}</span></span></button>
+  <div class="sbody"><div><p class="bsay"><b>可以這樣說／做</b>${esc(c[1])}</p><p class="bp"><b>背後的心法</b>${esc(c[2])}</p><p class="bp"><b>小練習</b>${esc(c[3])}</p>
+  <div class="tgs"><button class="tg${want(i)?' on':''}" data-bw="${i}">${want(i)?'✓ ':''}想練習</button><button class="tg${tried(i)?' on':''}" data-bt="${i}">${tried(i)?'✓ ':''}這週試過了</button></div>
+  ${x.t&&!tried(i)?`<p class="sub" style="margin:6px 0 0">上次試過：${md(x.t)}</p>`:''}
+  <label class="fl col">實際用過的情境筆記<textarea class="inp ta2" data-bnote="${i}" maxlength="200" placeholder="例如：同事開了不舒服的玩笑，我沒陪笑，他就換話題了。">${esc(x.n||'')}</textarea></label>
+  <button class="btn ghost" data-bs="${i}">儲存筆記</button></div></div></div>`}).join(''):`<p class="empty">${bFilter==='want'?'還沒有標記「想練習」的卡片。':'這週還沒有試過的卡片。'}</p>`;
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#v-bound'))return;
+  const f=e.target.closest('[data-bfl]');if(f){bFilter=f.dataset.bfl;drawBL();return}
+  const o=e.target.closest('[data-bo]');if(o){const it=o.parentElement,op=!it.classList.contains('open');it.classList.toggle('open',op);return}
+  const set=(i,fn)=>{const s=bState();s[i]=s[i]||{};fn(s[i]);store.set('bcards',s)};
+  const w=e.target.closest('[data-bw]');if(w){const i=+w.dataset.bw;set(i,x=>x.w=!x.w);drawBL();drawBW();$('#bc'+i)?.classList.add('open');return}
+  const t=e.target.closest('[data-bt]');if(t){const i=+t.dataset.bt,wk=weekStart();let on;set(i,x=>{on=!(x.t>=wk);if(on){x.pt=x.t||null;x.t=today()}else x.t=x.pt||null});drawBL();drawBW();const it=$('#bc'+i);if(it){it.classList.add('open');if(on)burst(it.querySelector('[data-bt]'),true)}return}
+  const sv=e.target.closest('[data-bs]');if(sv){const i=+sv.dataset.bs,v=$(`[data-bnote="${i}"]`).value.trim();set(i,x=>x.n=v);toast(v?'筆記存好了。':'筆記已清空。');return}
+});
+function extHTML(pd){const conf=pd.some(k=>[0,1,3].includes(k)),bnd=pd.some(k=>[2,5,6].includes(k));
+  return `<div class="sec"><h2>延伸練習</h2><p class="lead">搭配路徑一起練，效果更好。</p><div class="entries two">
+  <button class="entry rise" data-go="wins"><span class="ic c2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span><strong>小勝利存摺</strong><span class="d">${conf?'推薦給妳・':''}六連勝挑戰與勝利日記</span></span></button>
+  <button class="entry rise" data-go="bound"><span class="ic c4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span><strong>溫和界線卡</strong><span class="d">${bnd?'推薦給妳・':''}20 個溫和表達的微習慣</span></span></button></div></div>`}
 
 function homeStat(){const rs=recs(),r=rs[rs.length-1],el=$('#stDesc');if(!el)return;
   el.textContent=r&&r.T!==null?`目前 ${STG[stg(r.T)][0]} ${STG[stg(r.T)][1]}・${s10(r.T)}／10`:'還沒評估，先做一次深度評估吧'}
