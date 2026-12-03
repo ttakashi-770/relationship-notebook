@@ -365,6 +365,15 @@ footer .help{font-size:13px;margin:12px 0 0}
 .tg{border:1.5px solid light-dark(#d9d9de,#55555c);background:var(--card);border-radius:99px;min-height:40px;padding:0 14px;font-size:14px;font-weight:500}
 .tg.on{background:var(--berry);border-color:var(--berry);color:var(--berry-ink)}
 .bcard .sbody .btn{margin-top:8px}
+/* ===== 首頁延伸模組大卡 ===== */
+.mods{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.mcard{background:var(--card);border-radius:22px;padding:14px;box-shadow:0 8px 24px rgb(230 79 120/.14);border:2px solid color-mix(in srgb,var(--berry) 22%,transparent);display:flex;flex-direction:column}
+.mh{display:flex;align-items:center;gap:8px}.mh .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center}.mh h3{font-size:16px;line-height:1.3}
+.mdsc{margin:8px 0 8px;font-size:13px;color:var(--mute);line-height:1.5}
+.w6g.sm{margin-top:0;gap:4px}.w6g.sm i{height:8px}.w6g.b3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mp{list-style:none;margin:8px 0 12px;padding:0;font-size:13px}.mp li{display:flex;justify-content:space-between;gap:6px;padding:3px 0}.mp span{color:var(--mute)}.mp b{color:var(--berry);white-space:nowrap}
+.mcard .btn{margin-top:auto;width:100%;min-height:44px;padding:0 12px}
+@media(max-width:340px){.mods{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}.float{display:none}}
 </style>
 </head>
@@ -385,6 +394,7 @@ footer .help{font-size:13px;margin:12px 0 0}
   </div></div>
   <div class="wrap">
     <div class="hnext" id="homeNext"></div>
+    <div class="mods" id="homeMods"></div>
     <div class="loop" id="loop"></div>
     <div class="entries two">
       <button class="entry rise" style="--i:1" data-go="state"><span class="ic c1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><strong>我的狀態</strong><span class="d" id="stDesc">還沒評估</span></span></button>
@@ -392,7 +402,7 @@ footer .help{font-size:13px;margin:12px 0 0}
       <button class="entry rise" style="--i:3" data-go="assess"><span class="ic c3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><strong>深度評估</strong><span class="d">36 題・約 5～7 分鐘</span></span></button>
       <button class="entry rise" style="--i:4" data-go="report"><span class="ic c4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/></svg></span><span><strong>成長報告</strong><span class="d">前後測對比與練習進度</span></span></button>
     </div>
-    <div class="tools"><button data-go="wins">小勝利存摺</button><button data-go="bound">溫和界線卡</button><button data-go="lib">練習庫・12 面向</button><button data-go="balance">生活重心</button><button data-go="tri">三角關係模組</button></div>
+    <div class="tools"><button data-go="lib">練習庫・12 面向</button><button data-go="balance">生活重心</button><button data-go="tri">三角關係模組</button></div>
   </div>
 </section>
 
@@ -998,6 +1008,7 @@ function renderHome(){
   $('#tipCard').innerHTML=tipCard();$('#tipNext').onclick=()=>{tipI=(tipI+1)%TIPS.length;store.set('tipN',tipI);const c=$('#tipCard');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');renderHome()};
   const r=latest(),nx=nextStep(),pd=pathDims();let c=0,N=0;pd.forEach(k=>{const p=pathProg(k);c+=p[0];N+=p[1]});
   $('#homeNext').innerHTML=nextCard(nx);
+  $('#homeMods').innerHTML=modCards();
   $('#loop').innerHTML=[['測驗',r?'已完成':'從這裡開始',!!r,!r],['練習',r?`${c} / ${N} 關`:'測驗後解鎖',r&&N&&c===N,r&&nx],['再測',r&&!nx?'可以重測了':'練完再來',false,r&&!nx]].map((s,i)=>`<div class="lp${s[2]?' ok':''}${s[3]?' now':''}"><span>${s[2]?'✓':i+1}</span><b>${s[0]}</b><small>${s[1]}</small></div>`).join('<i class="la">→</i>');
   const gd=$('#goDesc');if(gd)gd.textContent=!r?'先做測驗，再開始練':nx?`下一關：${DIM[nx[0]][1]} 第 ${nx[1]+1} 關`:'這輪練完了，可以重測';
   homeStat();
@@ -1258,6 +1269,21 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-bt]');if(t){const i=+t.dataset.bt,wk=weekStart();let on;set(i,x=>{on=!(x.t>=wk);if(on){x.pt=x.t||null;x.t=today()}else x.t=x.pt||null});drawBL();drawBW();const it=$('#bc'+i);if(it){it.classList.add('open');if(on)burst(it.querySelector('[data-bt]'),true)}return}
   const sv=e.target.closest('[data-bs]');if(sv){const i=+sv.dataset.bs,v=$(`[data-bnote="${i}"]`).value.trim();set(i,x=>x.n=v);toast(v?'筆記存好了。':'筆記已清空。');return}
 });
+function diaryStreak(){let d=store.get('wdiary',{});if(!d||typeof d!=='object'||Array.isArray(d))d={};const has=k=>Array.isArray(d[k])&&d[k].some(x=>x);
+  let st=0;const dt=new Date();if(!has(today()))dt.setDate(dt.getDate()-1);while(has(dkey(dt))){st++;dt.setDate(dt.getDate()-1)}return [st,has(today())]}
+const ICW='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>';
+const ICB='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>';
+function modCards(){
+  const w=store.get('wins6',null),act=w&&Array.isArray(w.goals),n=act?w.goals.filter(g=>g.d).length:0,[st,todayDone]=diaryStreak();
+  const s=bState(),wk=weekStart(),tried=BC.filter((_,i)=>s[i]&&s[i].t>=wk).length,bw=store.get('bweek',null),picked=!!(bw&&bw.wk===wk&&Array.isArray(bw.ids)&&bw.ids.length);
+  return `<div class="mcard rise" style="--i:1"><div class="mh"><span class="ic c2">${ICW}</span><h3>小勝利存摺</h3></div><p class="mdsc">一次次小成功，累積出自信。</p>
+  <div class="w6g sm">${[0,1,2,3,4,5].map(i=>`<i class="${act&&w.goals[i]&&w.goals[i].d?'on':''}"></i>`).join('')}</div>
+  <ul class="mp"><li><span>六連勝</span><b>${act?n+' / 6':'未開始'}</b></li><li><span>日記連續</span><b>${st} 天${todayDone?' ✓':''}</b></li></ul>
+  <button class="btn" data-go="wins">進入</button></div>
+  <div class="mcard rise" style="--i:2"><div class="mh"><span class="ic c4">${ICB}</span><h3>溫和界線卡</h3></div><p class="mdsc">20 個溫和又清楚的表達習慣。</p>
+  <div class="w6g sm b3">${[0,1,2].map(i=>`<i class="${i<Math.min(tried,3)?'on':''}"></i>`).join('')}</div>
+  <ul class="mp"><li><span>這週已試</span><b>${tried} 張</b></li><li><span>本週 3 張</span><b>${picked?'已挑好':'還沒挑'}</b></li></ul>
+  <button class="btn" data-go="bound">進入</button></div>`}
 function extHTML(pd){const conf=pd.some(k=>[0,1,3].includes(k)),bnd=pd.some(k=>[2,5,6].includes(k));
   return `<div class="sec"><h2>延伸練習</h2><p class="lead">搭配路徑一起練，效果更好。</p><div class="entries two">
   <button class="entry rise" data-go="wins"><span class="ic c2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span><strong>小勝利存摺</strong><span class="d">${conf?'推薦給妳・':''}六連勝挑戰與勝利日記</span></span></button>
